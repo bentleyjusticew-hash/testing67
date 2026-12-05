@@ -1,72 +1,1992 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090d">
-<title>Abyss Client 26.3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abyss Client — Multi-version Eaglercraft Launcher</title>
+<meta name="description" content="Abyss Client launches your own compatible Eaglercraft HTML builds, from Minecraft 1.8.8 onward.">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070a'/%3E%3Cpath d='M32 10 12 54h9l4-10h14l4 10h9L32 10Zm0 16 5 12H27l5-12Z' fill='%23e5192d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#08090d;--panel:#10131b;--panel2:#151a25;--line:#252c3b;--text:#f3f5fb;--muted:#929bad;--accent:#8b5cf6;--accent2:#5b8cff}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
-.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.side{background:#0b0d13;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#a78bfa,#5b36b8 65%,#25204a);display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 8px 30px #7046c455}.brand strong{display:block;letter-spacing:1.8px;font-size:14px}.brand small{color:var(--muted);font-size:11px;letter-spacing:2px}.navlabel{color:#626d80;font-size:10px;letter-spacing:1.8px;padding:0 11px;margin-bottom:-16px}.nav{display:grid;gap:6px}.nav button{border:1px solid transparent;background:transparent;text-align:left;padding:12px 13px;border-radius:10px;color:#aab2c2;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#171b28;border-color:#292e40;color:white}.ico{width:20px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;color:#697386;font-size:11px;padding:10px}.main{min-width:0;padding:30px clamp(18px,4vw,58px) 40px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.eyebrow{color:#a78bfa;font-size:11px;letter-spacing:2px;font-weight:700}.version{border:1px solid var(--line);background:#11151e;border-radius:30px;padding:8px 13px;color:#aab3c4;font-size:12px}.view{display:none}.view.active{display:block}.hero{min-height:350px;border:1px solid #30294b;border-radius:22px;overflow:hidden;position:relative;padding:clamp(25px,5vw,58px);display:flex;align-items:center;background:radial-gradient(ellipse at 78% 38%,#583a9b66,transparent 38%),radial-gradient(ellipse at 90% 100%,#173f7566,transparent 42%),linear-gradient(115deg,#171526,#10131d 60%,#111a29)}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #a78bfa22;border-radius:50%;right:7%;top:8%;box-shadow:0 0 0 35px #a78bfa08,0 0 0 75px #a78bfa06}.hero-content{position:relative;z-index:1;max-width:570px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-3px;margin:16px 0}.hero p{color:#aeb6c8;line-height:1.7;max-width:480px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.primary,.secondary{border:1px solid var(--line);border-radius:10px;padding:13px 19px;font-weight:700}.primary{background:linear-gradient(110deg,var(--accent),#6654d9);border-color:#9278f6;box-shadow:0 8px 25px #7549dc33}.secondary{background:#171b27;color:#d8deeb}.primary:hover{filter:brightness(1.12)}.secondary:hover{background:#202638}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:30px 0 14px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.card .big{font-size:22px;margin-bottom:12px}.card strong{display:block;font-size:13px;margin-bottom:6px}.card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}.pagehead{margin:20px 0 24px}.pagehead h1{font-size:32px;margin:0 0 8px;letter-spacing:-1px}.pagehead p{color:var(--muted);margin:0}.settings{display:grid;gap:12px;max-width:760px}.setting{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.setting strong{display:block;font-size:14px}.setting small{color:var(--muted);display:block;margin-top:5px}.setting select,.setting input{background:#0b0e15;border:1px solid #343b4c;border-radius:8px;color:white;padding:9px;max-width:180px}.swatches{display:flex;gap:8px}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid #ffffff55}.playwrap{position:fixed;inset:0;background:#050609;z-index:10;display:none;flex-direction:column}.playwrap.open{display:flex}.playbar{height:54px;flex:none;background:#0d1018;border-bottom:1px solid #252b39;display:flex;align-items:center;justify-content:space-between;padding:0 15px}.playbar strong{font-size:12px;letter-spacing:1.5px}.playbar button{background:#1a2030;border:1px solid #343b4c;border-radius:8px;padding:7px 12px}.gameframe{border:0;width:100%;height:calc(100% - 54px);background:#000}.notice{background:#171b28;border:1px solid #30364a;color:#b7c1d4;border-radius:10px;padding:13px;font-size:12px;line-height:1.6;margin-top:18px}
-@media(max-width:800px){.app{display:block;padding-bottom:70px}.side{position:fixed;z-index:5;bottom:0;left:0;right:0;height:66px;border-right:0;border-top:1px solid var(--line);padding:6px 8px;background:#0b0d13;display:block}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-content:space-around;height:100%;gap:3px}.nav button{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:5px 2px;font-size:10px}.ico{font-size:17px}.main{padding:20px 15px 30px}.top{margin-bottom:20px}.hero{min-height:330px;padding:26px 22px}.hero h1{letter-spacing:-2px}.cards{grid-template-columns:1fr}.sectionhead{margin-top:24px}.setting{padding:14px}.pagehead h1{font-size:27px}}
- .no-motion *, .no-motion *:before, .no-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}\n</style>
+:root{
+  --bg:#050507;
+  --panel:#0d0d12;
+  --panel-2:#14141b;
+  --line:#2a1519;
+  --text:#ece9ea;
+  --muted:#9a9296;
+  --red:#e5192d;
+  --red-hi:#ff3b4e;
+  --red-deep:#6e0b17;
+  --glow:.6;
+  --radius:14px;
+  --display:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  background:var(--bg);color:var(--text);font:400 16px/1.6 var(--body);
+  padding-top:env(safe-area-inset-top,0);
+  overflow-x:hidden;
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(229,25,45,calc(var(--glow)*.22)),transparent 55%),
+             radial-gradient(ellipse at 50% 120%,rgba(110,11,23,calc(var(--glow)*.5)),transparent 60%),
+             radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65))}
+a{color:var(--red-hi)}
+code{background:#1b0f12;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.9em}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Top bar */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:12px clamp(16px,4vw,40px);
+  background:rgba(5,5,7,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo{width:38px;height:38px;color:#f5f3f3;filter:drop-shadow(0 0 calc(10px*var(--glow)) rgba(229,25,45,.65))}
+.serpent-logo{overflow:visible}
+.brand{gap:12px}
+.brand-name{font:700 1.18rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.brand-name b{color:var(--red-hi)}
+.topbar{min-height:68px}
+main{max-width:1040px}
+.hero{position:relative;padding:clamp(18px,4vw,38px) 0 8px}
+.hero-mark{width:112px;height:112px;color:#f5f3f3;filter:drop-shadow(0 0 calc(24px*var(--glow)) rgba(229,25,45,.7))}
+.hero h1{letter-spacing:.045em;text-transform:uppercase}
+.lead{max-width:590px}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin:0 auto 10px;padding:6px 12px;border:1px solid #48202a;border-radius:999px;background:rgba(229,25,45,.08);color:#ff8792;font:600 .72rem var(--display);letter-spacing:.16em}
+.hero-kicker:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 10px var(--red)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.feature-card{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(24,18,23,.9),rgba(10,10,14,.92))}
+.feature-card strong{display:block;font:600 1rem var(--display);color:#f4edef;margin-bottom:4px}
+.feature-card span{display:block;color:var(--muted);font-size:.84rem;line-height:1.5}
+.feature-icon{display:grid;place-items:center;width:30px;height:30px;margin-bottom:10px;border-radius:9px;background:rgba(229,25,45,.12);color:var(--red-hi);font-size:1rem}
+@media(max-width:720px){.feature-grid{grid-template-columns:1fr}.feature-card{display:flex;gap:12px;align-items:center}.feature-icon{margin:0;flex:none}.hero-mark{width:92px;height:92px}}
+.brand-name{font:600 1.25rem/1 var(--display);letter-spacing:.02em}
+.brand-name b{color:var(--red);font-weight:700}
+.nav{display:flex;gap:6px}
+.nav a{
+  color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px;
+  font:500 .95rem var(--display);transition:color .15s,background .15s;
+}
+.nav a:hover{color:var(--text);background:#16161d}
+.nav a.active{color:#fff;background:linear-gradient(180deg,rgba(229,25,45,.25),rgba(229,25,45,.1));box-shadow:inset 0 0 0 1px rgba(229,25,45,.5)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;padding:0;cursor:pointer;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+main{position:relative;z-index:1;flex:1;width:100%;max-width:880px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(16px,4vw,32px) 40px}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:32px}
+.hero-mark{width:96px;height:96px;color:var(--red);filter:drop-shadow(0 0 calc(28px*var(--glow)) var(--red));
+  animation:pulse 4.5s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 calc(46px*var(--glow)) var(--red-hi));transform:scale(1.03)}}
+.hero h1{font:700 clamp(2.6rem,9vw,4.6rem)/1 var(--display);margin:14px 0 12px;letter-spacing:.01em;
+  text-shadow:0 0 calc(40px*var(--glow)) rgba(229,25,45,.55)}
+.lead{max-width:520px;margin:0 auto;color:var(--muted);font-size:1.05rem}
+
+/* Panels */
+.panel{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3.5vw,28px);
+  box-shadow:0 0 calc(50px*var(--glow)) rgba(229,25,45,.1),0 20px 50px rgba(0,0,0,.5);
+}
+.page-title{font:700 2rem var(--display);margin:0 0 18px}
+.row{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.grow{flex:1 1 320px}
+.field-label{font:500 .85rem var(--display);color:var(--muted);letter-spacing:.04em}
+select,input[type=range]{font:inherit}
+select{
+  background:#0a0a0f;color:var(--text);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;min-height:48px;cursor:pointer;
+}
+select:hover{border-color:#4a1e26}
+.file-box{
+  display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;cursor:pointer;
+  background:#0a0a0f;border:1px dashed #4a1e26;border-radius:12px;transition:border-color .15s,background .15s;
+}
+.file-box:hover,.file-box.drag{border-color:var(--red);background:#14090c}
+.file-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#1b0f12;color:var(--red-hi);flex:none}
+.file-text{flex:1;min-width:0}
+.file-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-meta{font-size:.85rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-box.has-file{border-style:solid;border-color:#5a1823}
+
+.status{display:flex;align-items:flex-start;gap:10px;margin:18px 0;padding:12px 14px;border-radius:10px;background:#0a0a0f;border:1px solid var(--line);font-size:.95rem}
+.status .dot{flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:#6b6266}
+.status[data-state=ready] .dot{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.status[data-state=warn] .dot{background:#ffb020;box-shadow:0 0 10px #ffb020}
+.status[data-state=error] .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+.status[data-state=busy] .dot{background:var(--red-hi);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* Play button */
+.play{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  width:100%;min-height:92px;border:0;border-radius:14px;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,var(--red-hi),var(--red) 55%,#b00f20);
+  box-shadow:0 0 calc(44px*var(--glow)) rgba(229,25,45,.6),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .12s,box-shadow .2s,filter .2s;
+}
+.play-label{font:700 2.2rem/1 var(--display);letter-spacing:.14em;text-indent:.14em}
+.play-sub{font-size:.85rem;opacity:.85}
+.play:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 calc(70px*var(--glow)) rgba(255,59,78,.8),inset 0 1px 0 rgba(255,255,255,.4)}
+.play:active:not(:disabled){transform:translateY(0)}
+.play:disabled{cursor:not-allowed;background:#1a1216;color:#7a6e72;box-shadow:inset 0 0 0 1px var(--line)}
+.row-links{display:flex;justify-content:space-between;margin-top:14px}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;padding:6px 0}
+.linkbtn:hover{color:var(--red-hi)}
+.notice{margin-top:18px;padding:14px 16px;border-left:3px solid var(--red);background:rgba(229,25,45,.06);border-radius:0 10px 10px 0;color:#cfc6c9;font-size:.92rem}
+.notice strong{color:#fff}
+
+/* Buttons */
+.btn{font:600 .95rem var(--display);padding:12px 20px;min-height:44px;border-radius:10px;border:0;cursor:pointer;color:#fff;
+  background:linear-gradient(180deg,var(--red-hi),var(--red));box-shadow:0 0 18px rgba(229,25,45,.35)}
+.btn.ghost{background:#16161d;box-shadow:inset 0 0 0 1px #34202a;color:var(--text)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--red)}
+.btn.danger{background:#2a0c11;box-shadow:inset 0 0 0 1px #6e0b17;color:#ff8a96}
+.btn.small{padding:8px 14px;min-height:38px;font-size:.88rem}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Settings */
+.setting{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.setting.last{border:0}
+.s-title{font-weight:600}
+.s-desc{font-size:.88rem;color:var(--muted);max-width:46ch}
+.switch{position:relative;width:52px;height:30px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;border-radius:999px;background:#241a1e;box-shadow:inset 0 0 0 1px #3a2229;transition:background .2s}
+.switch span::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#bbb;transition:transform .2s,background .2s}
+.switch input:checked+span{background:var(--red-deep);box-shadow:inset 0 0 0 1px var(--red)}
+.switch input:checked+span::after{transform:translateX(22px);background:#fff}
+.switch input:focus-visible+span{outline:2px solid var(--red-hi);outline-offset:3px}
+input[type=range]{width:150px;accent-color:var(--red)}
+
+/* Prose / FAQ */
+.prose h3{font:600 1.15rem var(--display);margin:22px 0 6px;color:#fff}
+.prose p,.prose li{color:#cfc6c9}
+.prose ul{padding-left:20px}
+.muted{color:var(--muted)!important;font-size:.85rem}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border:0}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red-hi);font:600 1.3rem/1 var(--display)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;color:#cfc6c9}
+
+.footer{position:relative;z-index:1;text-align:center;color:#6f666a;font-size:.8rem;padding:20px 16px calc(24px + env(safe-area-inset-bottom,0))}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(3,3,5,.88);backdrop-filter:blur(8px)}
+.load-card{width:min(420px,100%);text-align:center;padding:30px 24px;border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid #4a1e26;box-shadow:0 0 calc(80px*var(--glow)) rgba(229,25,45,.35)}
+.load-card h2{font:700 1.5rem var(--display);margin:14px 0 4px}
+.load-card p{color:var(--muted);margin:0 0 18px;word-break:break-word}
+.load-card.err{border-color:var(--red)}
+.load-card.err h2{color:var(--red-hi);margin-top:0}
+.spinner{position:relative;width:64px;height:64px;margin:0 auto}
+.spinner i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--red);animation:spin 1.1s linear infinite}
+.spinner i:nth-child(2){inset:8px;border-top-color:var(--red-hi);animation-duration:1.7s;animation-direction:reverse}
+.spinner i:nth-child(3){inset:16px;border-top-color:#8f1424;animation-duration:2.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:6px;border-radius:99px;background:#1e1519;overflow:hidden;margin-bottom:20px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--red-deep),var(--red-hi));box-shadow:0 0 12px var(--red);transition:width .2s}
+.bar.indeterminate div{width:35%;animation:slide 1.2s ease-in-out infinite}
+@keyframes slide{0%{margin-left:-35%}100%{margin-left:100%}}
+
+/* Stage */
+.stage{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#000}
+.stage-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0));background:#0a0a0e;border-bottom:1px solid var(--line)}
+.stage-title{flex:1;text-align:center;font:600 .95rem var(--display);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage-actions{display:flex;gap:8px}
+.stage-frame{flex:1;min-height:0;position:relative}
+.stage-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.stage:fullscreen .stage-bar{display:none}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translateX(-50%);z-index:80;
+  background:#1b0f12;border:1px solid var(--red);padding:10px 18px;border-radius:999px;font-size:.92rem;box-shadow:0 0 24px rgba(229,25,45,.4);max-width:92vw}
+
+/* Mobile */
+@media (max-width:720px){
+  .burger{display:flex}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:4px;padding:12px 16px 16px;
+    background:rgba(5,5,7,.97);border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:14px 16px;border-radius:10px}
+  .setting{flex-direction:column;align-items:flex-start}
+  .setting>select,.setting>input[type=range]{width:100%}
+  .stage-title{display:none}
+  .stage-actions{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+.voice-panel{margin:10px 0 18px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#09090e}
+.voice-incoming{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #5a1823;border-radius:9px;background:#180b10}
+.voice-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#voiceRemoteAudio{display:none}
+/* GX premade client catalogue */
+.gx-catalog-panel{margin-top:18px}
+.gx-catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gx-catalog-count{white-space:nowrap;color:var(--red-hi);font-size:.78rem;font-weight:700}
+.gx-catalog-tools{display:grid;grid-template-columns:1fr minmax(150px,210px);gap:10px;margin:16px 0}
+.gx-catalog-tools input,.gx-catalog-tools select{min-width:0;width:100%;background:#09090e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit}
+.gx-catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.gx-catalog-card{display:flex;flex-direction:column;gap:8px;min-height:104px;padding:13px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#151015,#0a0a0f);color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.gx-catalog-card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 8px 24px rgba(229,25,45,.12)}
+.gx-catalog-card strong{font:600 .98rem var(--display);overflow-wrap:anywhere}
+.gx-catalog-card small{color:var(--muted);font-size:.78rem}
+.gx-catalog-badge{align-self:flex-start;padding:3px 7px;border-radius:99px;background:#35121a;color:#ff9aa5;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.gx-catalog-note{margin:14px 0 0}
+@media(max-width:520px){.gx-catalog-tools{grid-template-columns:1fr}.gx-catalog-head{flex-direction:column}}
+/* Server browser and Modrinth ZIP catalogue */
+.server-form{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;gap:10px;align-items:end}
+.server-form label{display:grid;gap:6px;color:var(--muted);font-size:.86rem}
+.server-form input,.server-form select,.modrinth-tools input,.modrinth-tools select{width:100%;min-width:0;background:#09090e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit}
+.server-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modrinth-tools{display:grid;grid-template-columns:1fr minmax(150px,200px) auto;gap:10px;align-items:center}
+.server-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0a0a0f}
+.server-entry strong{display:block;overflow-wrap:anywhere}
+.server-entry small{color:var(--muted);overflow-wrap:anywhere}
+.server-actions{display:flex;gap:8px;flex-wrap:wrap}
+.zip-file{display:inline-flex;align-items:center;gap:6px;color:#ff9aa5;font-size:.76rem;font-weight:700}
+.modrinth-project-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.modrinth-project-icon{width:64px;height:64px;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:#111}
+.modrinth-project-title{font-size:1.08rem;overflow-wrap:anywhere}
+.modrinth-description{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.modrinth-version-label{display:grid;gap:6px;width:100%;color:var(--muted);font-size:.82rem}
+.modrinth-version-select{width:100%;min-width:0;padding:10px;background:#09090e;color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit}
+.modrinth-project-card{cursor:pointer;transition:transform .18s,border-color .18s}
+.modrinth-project-card:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.modrinth-open-hint{font-size:.76rem;color:var(--muted)}
+/* Render Modrinth project markdown and embedded media cleanly */
+.modrinth-rich-description{min-width:0;color:#d5d2d4;line-height:1.7;overflow-wrap:anywhere}
+.modrinth-rich-description>*:first-child{margin-top:0}
+.modrinth-rich-description h1,.modrinth-rich-description h2,.modrinth-rich-description h3,.modrinth-rich-description h4{color:#f5f3f3;line-height:1.25;margin:1.5em 0 .55em}
+.modrinth-rich-description h1{font-size:1.65rem}.modrinth-rich-description h2{font-size:1.4rem}.modrinth-rich-description h3{font-size:1.18rem}
+.modrinth-rich-description p{margin:.75em 0}
+.modrinth-rich-description a{color:#7bdc9b;text-decoration:underline;text-underline-offset:3px}
+.modrinth-rich-description img{display:inline-block;max-width:100%;height:auto;object-fit:contain;border-radius:9px;vertical-align:middle}
+.modrinth-rich-description center{text-align:center}
+.modrinth-rich-description ul,.modrinth-rich-description ol{padding-left:1.5rem}
+.modrinth-rich-description li{margin:.25em 0}
+.modrinth-rich-description blockquote{margin:1em 0;padding:.5em 1em;border-left:3px solid #3c9b65;background:#101a15;color:#bdb9bc}
+.modrinth-rich-description pre{max-width:100%;overflow:auto;padding:14px;border:1px solid #303039;border-radius:9px;background:#09090d}
+.modrinth-rich-description code{overflow-wrap:anywhere}
+.modrinth-rich-description hr{border:0;border-top:1px solid #34343b;margin:1.5em 0}
+.modrinth-rich-description details{margin:1em 0;padding:12px 14px;border:1px solid #303039;border-radius:10px;background:#101015}
+.modrinth-rich-description summary{cursor:pointer;color:#f1edef;font-weight:650}
+.modrinth-rich-description table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}
+.modrinth-rich-description th,.modrinth-rich-description td{padding:8px 10px;border:1px solid #34343b}
+/* Modrinth-inspired catalogue and project page */
+.modrinth-project-card{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;cursor:pointer;transition:border-color .16s,background .16s}
+.modrinth-project-card:hover{background:#17171e;border-color:#777}
+.modrinth-project-icon{width:54px;height:54px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#111}
+.modrinth-project-copy{min-width:0;display:grid;gap:5px}
+.modrinth-project-title{font-size:1.02rem;overflow-wrap:anywhere}
+.modrinth-description{margin:0;color:var(--muted);font-size:.85rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.modrinth-project-stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.76rem}
+.modrinth-project-arrow{color:var(--muted);font-size:1.2rem}
+.modrinth-dialog{width:min(1120px,calc(100vw - 24px));height:min(850px,92vh);max-height:92vh;overflow:hidden;padding:0;border:1px solid #36363e;border-radius:16px;background:#17171c;color:#f1f1f3;box-shadow:0 24px 90px #000c}
+.modrinth-dialog::backdrop{background:#000c;backdrop-filter:blur(5px)}
+.modrinth-dialog-head{height:56px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;background:#202026;border-bottom:1px solid #35353c}
+.modrinth-dialog-head strong{font-size:.9rem;color:#ddd}
+.modrinth-dialog-body{height:calc(100% - 56px);overflow:auto;padding:26px clamp(16px,4vw,42px);display:grid;grid-template-columns:minmax(0,1fr) 280px;align-content:start;gap:28px}
+.modrinth-main-column{min-width:0}
+.modrinth-detail-hero{display:flex;align-items:center;gap:18px;padding-bottom:22px;border-bottom:1px solid #35353c}
+.modrinth-detail-hero img{width:88px;height:88px;object-fit:cover;border-radius:16px;background:#292930}
+.modrinth-detail-hero h3{margin:0 0 7px;font-size:1.8rem;letter-spacing:-.025em}
+.modrinth-detail-hero p{margin:0;color:#aaa;font-size:.9rem}
+.modrinth-detail-tabs{display:flex;gap:22px;border-bottom:1px solid #35353c;margin:0 0 22px;overflow-x:auto}
+.modrinth-detail-tab{border:0;border-bottom:2px solid transparent;background:none;color:#aaa;padding:14px 2px 12px;font:inherit;white-space:nowrap;cursor:pointer}
+.modrinth-detail-tab[aria-selected=true]{color:#fff;border-bottom-color:#55c68b}
+.modrinth-tab-panel{line-height:1.65;color:#ddd;overflow-wrap:anywhere}
+.modrinth-tab-panel h4{margin:0 0 12px;color:#fff;font-size:1.08rem}
+.modrinth-detail-sidebar{align-self:start;display:grid;gap:16px;padding:17px;border:1px solid #38383f;border-radius:12px;background:#202026}
+.modrinth-side-stat{display:flex;justify-content:space-between;gap:10px;color:#aaa;font-size:.83rem}
+.modrinth-side-stat strong{color:#eee;text-align:right}
+.modrinth-side-tags{display:flex;flex-wrap:wrap;gap:6px}
+.modrinth-side-tag{padding:4px 8px;border-radius:6px;background:#303038;color:#ccc;font-size:.73rem}
+.modrinth-download-box{display:grid;gap:9px;padding-top:14px;border-top:1px solid #393940}
+.modrinth-download-box label{font-size:.78rem;color:#bbb}
+.modrinth-dialog select{background:#292930;color:#f1f1f3;border:1px solid #484850;border-radius:8px;padding:11px;width:100%;font:inherit}
+.modrinth-dialog .btn{background:#287d53;color:#fff;border:0;justify-content:center}
+.modrinth-dialog .btn:hover{background:#339b68}
+.modrinth-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.modrinth-gallery figure{margin:0;min-width:0}
+.modrinth-gallery img{width:100%;height:160px;object-fit:cover;border-radius:9px;border:1px solid #393940}
+.modrinth-gallery figcaption{font-size:.78rem;color:#aaa;padding-top:5px}
+.modrinth-detail-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modrinth-detail-actions a{color:#8bd9ad}
+.modrinth-compat-list{display:grid;gap:8px}
+.modrinth-compat-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #34343b;font-size:.86rem}
+.modrinth-compat-row span:first-child{color:#aaa}
+@media(max-width:760px){.modrinth-dialog-body{grid-template-columns:1fr;gap:18px}.modrinth-detail-sidebar{grid-row:1}.modrinth-project-card{grid-template-columns:48px minmax(0,1fr)}.modrinth-project-icon{width:46px;height:46px}.modrinth-project-arrow{display:none}}
+@media(max-width:520px){.modrinth-gallery{grid-template-columns:1fr}.modrinth-detail-hero img{width:64px;height:64px}.modrinth-detail-hero h3{font-size:1.35rem}}
+
+@media(max-width:760px){.server-form{grid-template-columns:1fr 1fr}.server-form label:nth-child(2){grid-column:1/-1}.modrinth-tools{grid-template-columns:1fr}.server-entry{align-items:flex-start;flex-direction:column}}
+/* Library and social */
+.social-list{display:grid;gap:9px}
+.social-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#0a0a0f}
+.social-item strong{display:block;overflow-wrap:anywhere}
+.social-item small{color:var(--muted)}
+.social-form{display:grid;gap:10px;margin-top:14px}
+.social-form label{display:grid;gap:6px;color:var(--muted);font-size:.88rem}
+.social-form input,.chat-compose input{width:100%;min-width:0;background:#09090e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+.social-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.social-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:16px}
+.social-column{min-width:0}
+.social-column h3{font:600 1.1rem var(--display);margin:16px 0 9px}
+.social-column h3:first-child{margin-top:0}
+.chat-messages{height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:12px;margin:12px 0;background:#08080c;border:1px solid var(--line);border-radius:10px}
+.chat-bubble{max-width:85%;padding:9px 12px;border-radius:12px;background:#1b151a;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:#48121c}
+.chat-bubble small{display:block;color:#bbaeb3;font-size:.72rem}
+.chat-compose{display:flex;gap:8px}
+@media(max-width:720px){.social-grid{grid-template-columns:1fr}.social-item{align-items:flex-start;flex-wrap:wrap}}
+
+/* Desktop left sidebar navigation */
+@media (min-width:721px){
+  body{display:block}
+  .topbar{
+    position:fixed;inset:0 auto 0 0;width:248px;min-height:100vh;
+    flex-direction:column;align-items:stretch;justify-content:flex-start;gap:34px;
+    padding:26px 18px;background:rgba(7,7,10,.96);
+    border-right:1px solid var(--line);border-bottom:0;
+  }
+  .brand{padding:4px 8px}
+  .nav{display:flex;flex-direction:column;gap:7px;width:100%}
+  .nav a{display:flex;align-items:center;min-height:48px;padding:12px 16px;border-radius:10px}
+  main{width:calc(100% - 248px);max-width:1040px;margin:0 0 0 248px;padding:clamp(24px,4vw,56px) clamp(20px,4vw,48px) 40px}
+  .footer{margin-left:248px}
+}
+@media (max-width:720px){
+  .topbar{position:sticky;inset:auto;width:auto;min-height:68px;flex-direction:row;align-items:center;justify-content:space-between;gap:0}
+  main{width:100%;margin:0 auto}
+  .footer{margin-left:0}
+}
+
+
+/* Abyss Theme Studio + collapsible desktop sidebar */
+:root{--accent:#e5192d;--accent-hi:#ff3b4e;--accent-deep:#6e0b17;--theme-panel:#0d0d12;--theme-line:#2a1519}
+body{background-color:var(--bg)}
+.panel,.load-card{background:linear-gradient(180deg,var(--panel-2),var(--theme-panel));border-color:var(--theme-line)}
+.nav a.active{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 25%,transparent),color-mix(in srgb,var(--accent) 10%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}
+.btn,.play{background:linear-gradient(180deg,var(--accent-hi),var(--accent));}
+.btn.ghost{background:var(--panel-2)}
+.brand{border:0;background:none;cursor:pointer;text-align:left;font:inherit}
+.brand-toggle{width:100%}
+.theme-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.theme-control{display:grid;gap:7px;min-width:0;color:var(--muted);font-size:.86rem}
+.theme-control select,.theme-control input[type=color],.theme-control input[type=file]{width:100%;min-width:0;background:#09090e;color:var(--text);border:1px solid var(--theme-line);border-radius:9px;padding:10px;font:inherit}
+.theme-control input[type=color]{height:46px;padding:4px;cursor:pointer}
+.theme-preview{height:54px;border-radius:10px;border:1px solid var(--theme-line);background:linear-gradient(110deg,var(--accent),var(--accent-hi));box-shadow:0 0 22px color-mix(in srgb,var(--accent) 35%,transparent)}
+@media(min-width:721px){
+ body.sidebar-collapsed .topbar{width:82px;padding:22px 12px;gap:26px}
+ body.sidebar-collapsed .brand{justify-content:center;padding:4px 0}
+ body.sidebar-collapsed .brand-name{display:none}
+ body.sidebar-collapsed .nav a{justify-content:center;padding:12px 8px;font-size:0;gap:0}
+ body.sidebar-collapsed .nav a::before{content:attr(data-icon);font-size:1.2rem;line-height:1}
+ body.sidebar-collapsed main{width:calc(100% - 82px);margin-left:82px}
+ body.sidebar-collapsed .footer{margin-left:82px}
+ .brand-toggle:hover{filter:drop-shadow(0 0 12px var(--accent))}
+}
+@media(max-width:720px){.theme-controls{grid-template-columns:1fr}}
+body.theme-solid .panel{backdrop-filter:none!important;background:var(--theme-panel)!important;box-shadow:none}
+body.theme-minimal .panel{box-shadow:none;border-radius:8px}
+body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-radius:4px}
+
+
+/* Profiles, history and theme portability */
+.server-entry{min-width:0}.server-entry>div:first-child{min-width:0}.server-entry small{display:block;margin-top:3px}
+#profileName{width:100%;min-height:44px}#profileSave{align-self:end}
+@media(max-width:720px){#profileSave{width:100%}.server-entry{align-items:flex-start;flex-direction:column}.server-actions{width:100%}}
+
+/* Account form polish */
+#accountUsername,#accountNewPassword{width:100%;min-height:42px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#09090e;color:var(--text);font:inherit}
+#authControls small{display:block;margin-top:5px}
+\n.built-in-launcher{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 45px color-mix(in srgb,var(--accent) 13%,transparent),0 20px 50px rgba(0,0,0,.45)}\n.built-in-launcher .hero-kicker{margin:0}\n#builtInStatus{margin-bottom:0}\n@media(max-width:720px){.built-in-launcher .row{align-items:flex-start!important;flex-direction:column}}\n</style>
 </head>
 <body>
-<div class="app">
-<aside class="side">
- <div class="brand"><div class="logo">A</div><div><strong>ABYSS CLIENT</strong><small>BEYOND THE SURFACE</small></div></div>
- <div class="navlabel">WORKSPACE</div>
- <nav class="nav">
-  <button class="active" data-view="home"><span class="ico">⌂</span>Home</button>
-  <button data-view="servers"><span class="ico">▤</span>Servers</button>
-  <button data-view="settings"><span class="ico">⚙</span>Settings</button>
-  <button data-view="about"><span class="ico">◇</span>About</button>
- </nav>
- <div class="sidebottom">ABYSS CLIENT · 26.3<br>Independent client interface</div>
-</aside>
-<main class="main">
- <div class="top"><div class="eyebrow">YOUR WORLD. YOUR RULES.</div><div class="version">● Runtime · 26.3 WASM</div></div>
- <section class="view active" id="home">
-  <div class="hero"><div class="hero-content"><div class="eyebrow">WELCOME TO THE ABYSS</div><h1>MAKE<br>YOUR WORLD.</h1><p>Your Minecraft experience, with a fresh interface. Jump into the original 26.3 runtime from one place.</p><div class="actions"><button class="primary" id="playNow">▶ &nbsp; Launch Minecraft</button><button class="secondary" data-goto="settings">Customize client</button></div></div></div>
-  <div class="sectionhead"><h2>Quick access</h2><span class="muted">ABYSS CLIENT</span></div>
-  <div class="cards"><div class="card"><div class="big">🌐</div><strong>Multiplayer</strong><p>Open Minecraft and use its multiplayer screen to join a server.</p></div><div class="card"><div class="big">⚙️</div><strong>Personalize</strong><p>Choose an accent color and adjust the client interface.</p></div><div class="card"><div class="big">📱</div><strong>Built for both</strong><p>Responsive layout for phone, tablet and desktop screens.</p></div></div>
- </section>
- <section class="view" id="servers"><div class="pagehead"><h1>Servers</h1><p>Launch the game to access Minecraft multiplayer.</p></div><div class="card"><div class="big">🧭</div><strong>Server browser</strong><p>The original runtime manages server connections. This interface does not replace its networking or authentication.</p><div class="actions"><button class="primary" id="playServers">Open Minecraft</button></div></div></section>
- <section class="view" id="settings"><div class="pagehead"><h1>Settings</h1><p>Personalize the Abyss Client interface.</p></div><div class="settings">
-  <div class="setting"><div><strong>Accent color</strong><small>Change the interface highlight color</small></div><div class="swatches"><button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6" aria-label="Purple"></button><button class="swatch" data-color="#3985ff" style="background:#3985ff" aria-label="Blue"></button><button class="swatch" data-color="#16a085" style="background:#16a085" aria-label="Teal"></button><button class="swatch" data-color="#d14f78" style="background:#d14f78" aria-label="Pink"></button></div></div>
-  <div class="setting"><div><strong>Interface motion</strong><small>Enable subtle interface transitions</small></div><select id="motion"><option value="on">On</option><option value="off">Off</option></select></div>
-  <div class="setting"><div><strong>Client version</strong><small>Runtime included in this build</small></div><span class="muted">Minecraft 26.3</span></div>
- </div><div class="actions"><button class="secondary" id="resetSettings" type="button">Reset preferences</button></div><div class="notice">These settings customize the launcher interface. Minecraft video, audio, controls and gameplay settings remain inside the original game runtime.</div></section>
- <section class="view" id="about"><div class="pagehead"><h1>About Abyss</h1><p>A rebuilt client experience around the preserved Minecraft runtime.</p></div><div class="cards"><div class="card"><div class="big">◈</div><strong>Abyss Client</strong><p>Custom interface and navigation.</p></div><div class="card"><div class="big">⚡</div><strong>26.3 WASM</strong><p>Original game runtime is kept as a separate file.</p></div><div class="card"><div class="big">⌘</div><strong>Cross-device UI</strong><p>Designed to adapt to touch and desktop input.</p></div></div></section>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <button class="brand brand-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar">
+    <svg class="logo serpent-logo" viewBox="0 0 64 64" role="img" aria-label="Abyss serpent emblem">
+      <path d="M45 13C36 7 22 11 17 22c-6 13 2 27 15 29 11 2 20-6 19-16-1-8-8-13-15-11-7 2-9 10-4 14 3 2 7 1 9-2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M40 12 53 8l-4 14-8-4z" fill="currentColor"/>
+      <circle cx="47.5" cy="14.5" r="1.8" fill="#e5192d"/>
+      <path d="m15 42-5 9 11-2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand-name">Abyss <b>Client</b></span>
+  </button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="#home" data-link="home" data-icon="▶" title="Play">Play</a>
+    <a href="#library" data-link="library" data-icon="▦" title="Client Library">Client Library</a>
+    <a href="#profiles" data-link="profiles" data-icon="◈" title="Profiles">Profiles</a>
+    <a href="#servers" data-link="servers" data-icon="◎" title="Server Browser">Server Browser</a>
+    <a href="#modrinth" data-link="modrinth" data-icon="◇" title="Modrinth ZIPs">Modrinth ZIPs</a>
+    <a href="#social" data-link="social" data-icon="♧" title="Friends & Chat">Friends & Chat</a>
+    <a href="#settings" data-link="settings" data-icon="⚙" title="Settings">Settings</a>
+    <a href="#about" data-link="about" data-icon="ⓘ" title="About">About</a>
+    <a href="#help" data-link="help" data-icon="?" title="Help">Help</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HOME -->
+  <section class="page" data-page="home">
+    <div class="hero">
+      <svg class="hero-mark serpent-logo" viewBox="0 0 64 64" role="img" aria-label="White serpent emblem with a red eye">
+        <path d="M45 13C36 7 22 11 17 22c-6 13 2 27 15 29 11 2 20-6 19-16-1-8-8-13-15-11-7 2-9 10-4 14 3 2 7 1 9-2" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M40 12 53 8l-4 14-8-4z" fill="currentColor"/>
+        <circle cx="47.5" cy="14.5" r="2" fill="#e5192d"/>
+        <path d="m15 42-5 9 11-2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="hero-kicker">ABYSS NETWORK&nbsp; / &nbsp;BROWSER CLIENT</div>
+      <h1>Abyss Client</h1>
+      <p class="lead">Your Minecraft hub. Launch the built-in 26.3 WASM runtime, manage clients, save servers, customize your theme and connect with the Abyss community.</p>
+    </div>
+
+    <div class="panel launcher built-in-launcher" id="builtInLauncher">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <div><div class="hero-kicker">READY TO PLAY</div><h2 style="font:700 1.6rem var(--display);margin:4px 0">Minecraft 26.3 WASM</h2><p class="muted" style="margin:0">Built-in runtime · hosted with Abyss · no file selection needed</p></div>
+        <span class="gx-catalog-count">● INCLUDED</span>
+      </div>
+      <button class="play" id="launchBuiltIn" type="button" style="margin-top:18px"><span class="play-label">LAUNCH 26.3</span><span class="play-sub">Start the built-in Minecraft runtime</span></button>
+      <div class="status" id="builtInStatus" data-state="ready"><span class="dot"></span><span>Runtime available at game/26.3-wasm/index.html</span></div>
+    </div>
+
+    <div class="panel launcher" id="launcher">
+      <div class="row">
+        <label class="field">
+          <span class="field-label">Version</span>
+          <select id="version" aria-label="Eaglercraft version">
+            <option value="auto" selected>Auto-detect</option>
+            <option value="1.8.8">Minecraft 1.8.8</option>
+            <option value="1.12.2">Minecraft 1.12.2</option>
+            <option value="26.2">Minecraft 26.2</option>
+            <option value="26.3">Minecraft 26.3</option>
+            <option value="custom">Other version…</option>
+          </select>
+          <input id="customVersion" type="text" inputmode="decimal" placeholder="Enter version (e.g. 1.20.1)" aria-label="Custom version" hidden style="margin-top:8px;width:100%;background:#0a0a0f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px">
+        </label>
+        <div class="field grow">
+          <span class="field-label">Client file</span>
+          <div class="file-box" id="dropzone" tabindex="0" role="button" aria-label="Choose Eaglercraft HTML file">
+            <div class="file-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+            </div>
+            <div class="file-text">
+              <div class="file-name" id="fileName">No file selected</div>
+              <div class="file-meta" id="fileMeta">Tap to choose, or drop an .html file here</div>
+            </div>
+            <button type="button" class="btn ghost small" id="chooseBtn">Choose file</button>
+          </div>
+          <input type="file" id="fileInput" accept=".html,.htm,text/html" hidden>
+        </div>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite" data-state="empty">
+        <span class="dot"></span>
+        <span id="statusText">Select a compatible Eaglercraft HTML file to begin.</span>
+      </div>
+
+      <button class="play" id="playBtn" disabled>
+        <span class="play-label">Play</span>
+        <span class="play-sub" id="playSub">Choose a client file first</span>
+      </button>
+
+      <div class="row-links">
+        <button class="linkbtn" id="clearBtn" hidden>Remove file</button>
+        <a class="linkbtn" href="#help">Need help?</a>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Abyss Client.</strong> Your built-in 26.3 runtime stays separate and untouched. You can also add your own compatible HTML clients to the library.
+    </div>
+    <div class="feature-grid" aria-label="Launcher features">
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">◈</div><div><strong>Your client, your choice</strong><span>Load your own Eaglercraft HTML build without modifying it.</span></div></article>
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">⌂</div><div><strong>Runs in your browser</strong><span>Launch the built-in 26.3 runtime directly inside the Abyss player.</span></div></article>
+      <article class="feature-card"><div class="feature-icon" aria-hidden="true">▣</div><div><strong>Local file storage</strong><span>Save profiles, recent launches, settings and servers locally.</span></div></article>
+    </div>
+  </section>
+
+
+  <!-- CLIENT LIBRARY -->
+  <section class="page" data-page="library" hidden>
+    <h2 class="page-title">Client Library</h2>
+    <p class="muted">Your saved client files stay in this browser. Add multiple builds and launch any of them later.</p>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <div><h3 style="margin:0;font:600 1.2rem var(--display)">Installed clients</h3><p class="muted" style="margin:4px 0 0">1.8.8 · 1.12.2 · 26.2 · 26.3 · Custom builds</p></div>
+        <button class="btn small" id="libraryAdd">＋ Add client</button>
+      </div>
+      <div class="gx-catalog-tools" style="margin-top:16px"><input id="librarySearch" type="search" placeholder="Search saved clients…" aria-label="Search saved clients"><select id="librarySort" aria-label="Sort saved clients"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="version">Version</option></select></div><p class="muted" id="libraryStats" style="margin:8px 0 0">0 saved clients</p><div id="clientList" class="social-list" style="margin-top:12px"><p class="muted">No saved clients yet. Add an HTML client from the Play page.</p></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="server-list-head"><h3 style="margin:0;font:600 1.2rem var(--display)">Recently played</h3><button class="btn ghost small" id="clearRecent" type="button">Clear history</button></div><div id="recentList" class="social-list" style="margin-top:14px"></div></div>
+
+    <div class="panel gx-catalog-panel">
+      <div class="gx-catalog-head">
+        <div><h3 style="margin:0;font:600 1.2rem var(--display)">GX Download Catalogue</h3>
+        <p class="muted" style="margin:5px 0 0">Premade Minecraft versions and custom clients. Select one to open it directly in a new tab.</p></div>
+        <span class="gx-catalog-count" id="gxCatalogCount">Loading catalogue…</span>
+      </div>
+      <div class="gx-catalog-tools">
+        <input id="gxCatalogSearch" type="search" placeholder="Search versions or clients…" aria-label="Search catalogue">
+        <select id="gxCatalogFilter" aria-label="Filter catalogue">
+          <option value="all">Everything</option><option value="release">Minecraft releases</option>
+          <option value="beta">Beta</option><option value="classic">Alpha / Indev / Classic</option>
+          <option value="client">Custom clients</option>
+        </select>
+      </div>
+      <div id="gxCatalog" class="gx-catalog-grid" aria-live="polite"></div>
+      <p class="muted gx-catalog-note">Clients are hosted by GX-Launcher, not copied into the Abyss repository. They open in a separate tab. Availability and compatibility depend on the source host.</p>
+    </div>
+  </section>
+
+  <!-- CLIENT PROFILES -->
+  <section class="page" data-page="profiles" hidden>
+    <h2 class="page-title">Client Profiles</h2>
+    <p class="muted">Save named setups for your locally stored HTML clients. Profiles stay on this device.</p>
+    <div class="panel">
+      <h3 style="margin:0 0 8px;font:600 1.2rem var(--display)">Create a profile</h3>
+      <div class="row"><label class="field grow"><span class="field-label">Profile name</span><input id="profileName" maxlength="40" placeholder="My 1.8.8 PvP setup" style="background:#09090e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit"></label><button class="btn" id="profileSave" type="button">＋ Save current client</button></div>
+      <p class="muted" id="profileHint" style="margin:10px 0 0">Choose a client on the Play page first, then save it as a profile.</p>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="server-list-head"><h3 style="margin:0;font:600 1.2rem var(--display)">Saved profiles</h3><span class="gx-catalog-count" id="profileCount">0 profiles</span></div><div id="profileList" class="social-list" style="margin-top:14px"></div></div>
+  </section>
+
+  <!-- SERVER BROWSER -->
+  <section class="page" data-page="servers" hidden>
+    <h2 class="page-title">Server Browser</h2>
+    <p class="muted">Browse featured servers, discover servers shared by other Abyss players, or keep your own bookmarks. Community listings are not live-verified by Abyss.</p>
+    <div class="panel">
+      <h3 style="margin:0 0 12px;font:600 1.2rem var(--display)">Add a server</h3>
+      <form id="serverForm" class="server-form">
+        <label>Server name<input id="serverName" maxlength="48" required placeholder="Abyss SMP"></label>
+        <label>Server address<input id="serverAddress" maxlength="255" required placeholder="play.example.net or wss://..."></label>
+        <label>Platform<select id="serverPlatform"><option value="Eaglercraft">Eaglercraft</option><option value="Java Edition">Java Edition</option><option value="Both / unsure">Both / unsure</option></select></label>
+        <button class="btn" type="submit">＋ Save server</button>
+      </form>
+      <p class="muted" style="margin:12px 0 0">Java servers generally need a Java client. Eaglercraft servers need a compatible Eagler client and may use a WebSocket address. A saved entry is a bookmark, not a connection test.</p>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="server-list-head"><h3 style="margin:0;font:600 1.2rem var(--display)">Abyss Community Servers</h3><span id="communityServerCount" class="gx-catalog-count">Connect to load</span></div>
+      <p class="muted">Servers submitted by Abyss players appear here for everyone using the same Abyss backend. Sign in through Abyss Social to submit one.</p>
+      <form id="communityServerForm" class="server-form" style="margin-top:12px"><label>Server name<input id="communityServerName" maxlength="48" required placeholder="My Minecraft server"></label><label>Server address<input id="communityServerAddress" maxlength="255" required placeholder="wss://... or play.example.net"></label><label>Platform<select id="communityServerPlatform"><option value="Eaglercraft">Eaglercraft</option><option value="Java Edition">Java Edition</option><option value="Both / unsure">Both / unsure</option></select></label><label>Short description (optional)<input id="communityServerDescription" maxlength="120" placeholder="Survival, minigames, SMP…"></label><button class="btn" type="submit">＋ Share with everyone</button></form>
+      <div id="communityServerList" class="social-list" style="margin-top:14px"><p class="muted">Connect Abyss to Supabase to load community servers.</p></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="server-list-head"><h3 style="margin:0;font:600 1.2rem var(--display)">Saved servers</h3><span id="serverCount" class="gx-catalog-count">0 servers</span></div>
+      <div class="btn-row" style="justify-content:flex-start;margin-top:12px"><button class="btn ghost small" id="serverExport" type="button">Export server list</button><button class="btn ghost small" id="serverImportBtn" type="button">Import server list</button><input id="serverImportFile" type="file" accept=".json,application/json" hidden></div><div class="server-form" style="margin-top:12px"><label>Search servers<input id="serverSearch" type="search" maxlength="80" placeholder="Search by name, address or platform"></label><label>Show<select id="serverFilter"><option value="all">All servers</option><option value="Eaglercraft">Eaglercraft</option><option value="Java Edition">Java Edition</option><option value="Both / unsure">Both / unsure</option><option value="favorites">★ Favorites</option></select></label><label>Sort<select id="serverSort"><option value="added">Recently added</option><option value="name">Name A–Z</option><option value="platform">Platform</option></select></label></div><div id="serverList" class="social-list" style="margin-top:14px"><p class="muted">No servers saved yet. Add one above.</p></div>
+    </div>
+  </section>
+
+  <!-- MODRINTH ZIP LIBRARY -->
+  <section class="page" data-page="modrinth" hidden>
+    <h2 class="page-title">Modrinth ZIP Library</h2>
+    <p class="muted">Search Modrinth projects and show only downloadable files whose filenames end in <code>.zip</code>. JAR, MRPACK and other file types are hidden.</p>
+    <div class="panel">
+      <form id="modrinthSearchForm" class="modrinth-tools">
+        <input id="modrinthSearch" type="search" maxlength="100" placeholder="Search mods, modpacks or resource packs…" aria-label="Search Modrinth">
+        <select id="modrinthType" aria-label="Filter Modrinth project type">
+          <option value="all">All project types</option><option value="mod">Mods</option><option value="modpack">Modpacks</option><option value="resourcepack">Resource packs</option><option value="shader">Shaders</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="server-list-head" style="margin:16px 0 10px"><span id="modrinthStatus" class="muted" role="status">Ready to search Modrinth.</span><span id="modrinthCount" class="gx-catalog-count"></span></div>
+      <div id="modrinthResults" class="gx-catalog-grid" aria-live="polite"><p class="muted">Search to find ZIP downloads.</p></div>
+      <dialog id="modrinthProjectDialog" class="modrinth-dialog" aria-label="Modrinth project details">
+        <div class="modrinth-dialog-head"><strong>Project details</strong><button id="modrinthDialogClose" class="btn small" type="button" aria-label="Close project details">✕ Close</button></div>
+        <div id="modrinthDialogContent" class="modrinth-dialog-body"></div>
+      </dialog>
+      <p class="muted" style="margin:16px 0 0">Downloads open on Modrinth. Abyss does not install files into Minecraft automatically. Check each file's Minecraft version and mod loader before downloading.</p>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="page" data-page="social" hidden>
+    <h2 class="page-title">Abyss Social</h2>
+    <div class="panel social-setup" id="socialSetup">
+      <h3 style="margin:0 0 6px;font:600 1.2rem var(--display)">Abyss Account</h3>
+      <p class="muted">Sign in or create an account to use friends, messaging and community features.</p>
+      <p id="sbStatus" class="muted" role="status">Connecting to Abyss Social…</p>
+    </div>
+    <div class="panel" id="socialApp" hidden style="margin-top:16px">
+      <div class="social-head"><div><div id="socialIdentity" class="s-title">Signed in</div><div id="socialPresence" class="muted">Connecting…</div></div><button class="btn ghost small" id="sbSignOut">Sign out</button></div>
+      <section class="panel" style="margin:14px 0"><h3 style="margin:0 0 10px;font:600 1.1rem var(--display)">Your Abyss Account</h3><div class="social-form"><label>Username <input id="accountUsername" maxlength="20" minlength="3" pattern="[A-Za-z0-9_]{3,20}" placeholder="AbyssPlayer"></label><div class="btn-row" style="justify-content:flex-start"><button class="btn small" id="accountSave" type="button">Save username</button></div><label>New password <input id="accountNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><div class="btn-row" style="justify-content:flex-start"><button class="btn ghost small" id="accountPasswordSave" type="button">Update password</button></div><p class="muted" id="accountStatus" role="status">Choose a unique username between 3 and 20 letters, numbers or underscores.</p></div></section>
+      <div class="social-grid">
+        <section class="social-column">
+          <h3>Friends</h3>
+          <div class="social-form"><label>Find a player<input id="friendSearch" placeholder="Username"></label><button class="btn small" id="friendSearchBtn">Search</button></div>
+          <div id="friendResults" class="social-list"><p class="muted">Search for an Abyss username.</p></div>
+          <h3>Friend requests</h3><div id="friendRequests" class="social-list"><p class="muted">No pending requests.</p></div>
+          <h3>Your friends</h3><div id="friendList" class="social-list"><p class="muted">Your friends will appear here.</p></div>
+        </section>
+        <section class="social-column">
+          <h3>Voice Chat</h3>
+          <div class="voice-panel">
+            <div id="voiceStatus" class="muted" role="status">Choose a friend and start a voice call. Your microphone is used only after you allow it.</div>
+            <div id="incomingVoiceCall" class="voice-incoming" hidden><strong id="incomingVoiceLabel">Incoming call</strong><div class="server-actions"><button class="btn small" id="voiceAccept" type="button">Accept</button><button class="btn danger small" id="voiceDecline" type="button">Decline</button></div></div>
+            <div class="voice-controls"><button class="btn ghost small" id="voiceMute" type="button" disabled>Mute mic</button><button class="btn danger small" id="voiceEnd" type="button" disabled>End call</button></div>
+            <audio id="voiceRemoteAudio" autoplay playsinline></audio>
+          </div>
+          <h3>Messages</h3><div id="chatTarget" class="muted">Choose a friend to open a conversation.</div>
+          <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+          <form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="2000" placeholder="Write a message…" autocomplete="off" disabled><button class="btn small" type="submit" disabled id="chatSend">Send</button></form>
+          <h3>Party</h3><p class="muted">Party invitations and group chat are being prepared; friend messaging is available once your Supabase schema is installed.</p>
+        </section>
+      </div>
+    </div>
+    <div class="notice"><strong>Privacy:</strong> use a username that does not reveal personal information, and only message people you know. Blocking, reporting and moderation tools are not wired up yet. Use only the publishable/anon key—never a secret or service-role key.</div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" data-page="settings" hidden>
+    <h2 class="page-title">Settings</h2>
+    <div class="panel settings">
+      <div class="setting">
+        <div><div class="s-title">Launch mode</div><div class="s-desc">Run the game inside this page, or in its own browser tab.</div></div>
+        <select id="setMode"><option value="tab">New tab (required)</option></select>
+      </div>
+      <div class="setting">
+        <div><div class="s-title">Enter fullscreen on launch</div><div class="s-desc">Only applies to in-page mode. Browsers may ask first.</div></div>
+        <label class="switch"><input type="checkbox" id="setFull"><span></span></label>
+      </div>
+      <div class="setting">
+        <div><div class="s-title">Remember my client file</div><div class="s-desc">Keeps a copy of the file in this browser so you can skip choosing it next time. It never leaves your device.</div></div>
+        <label class="switch"><input type="checkbox" id="setRemember" checked><span></span></label>
+      </div>
+      <div class="setting">
+        <div><div class="s-title">Animated background</div><div class="s-desc">Turn off to save battery on phones.</div></div>
+        <label class="switch"><input type="checkbox" id="setAnim" checked><span></span></label>
+      </div>
+      <div class="setting">
+        <div><div class="s-title">Glow intensity</div><div class="s-desc">How bright the red accents are.</div></div>
+        <input type="range" id="setGlow" min="0" max="100" value="60" aria-label="Glow intensity">
+      </div>
+      <div class="setting">
+        <div><div class="s-title">Load timeout</div><div class="s-desc">How long to wait before reporting that the client did not start.</div></div>
+        <select id="setTimeout"><option value="20">20 seconds</option><option value="45" selected>45 seconds</option><option value="90">90 seconds</option><option value="0">No limit</option></select>
+      </div>
+      <div class="setting" style="border:0;padding-bottom:4px">
+        <div><div class="s-title">🎨 Abyss Theme Studio</div><div class="s-desc">Customize the launcher's colours, interface style and background. Your theme is saved on this device.</div></div>
+      </div>
+      <div class="panel" style="padding:16px;margin:8px 0 18px">
+        <div class="theme-preview" id="themePreview" aria-hidden="true"></div>
+        <div class="theme-controls">
+          <label class="theme-control">Preset theme
+            <select id="themePreset"><option value="abyss">Abyss Red</option><option value="void">Void Purple</option><option value="ocean">Deep Ocean</option><option value="ghost">Ghost</option><option value="toxic">Toxic</option><option value="galaxy">Galaxy</option><option value="custom">Custom</option></select>
+          </label>
+          <label class="theme-control">Accent colour <input id="themeAccent" type="color" value="#e5192d"></label>
+          <label class="theme-control">Interface style
+            <select id="themeStyle"><option value="glass">Glass</option><option value="solid">Solid</option><option value="minimal">Minimal</option></select>
+          </label>
+          <label class="theme-control">Background image (optional) <input id="themeBackground" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+        <div class="btn-row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost small" id="themeClearBackground" type="button">Remove background</button><button class="btn ghost small" id="themeExport" type="button">Export theme</button><button class="btn ghost small" id="themeImportBtn" type="button">Import theme</button><input id="themeImportFile" type="file" accept="application/json,.json" hidden><button class="btn ghost small" id="themeReset" type="button">Reset theme</button></div>
+        <p class="muted" style="margin:12px 0 0">Background images are stored locally (maximum 1.5 MB). Themes do not change Minecraft itself.</p>
+      </div>
+      <div class="setting" style="border:0;padding-bottom:4px">
+        <div><div class="s-title">Backup &amp; Restore</div><div class="s-desc">Export your Abyss settings, saved servers, profiles and recent-launch list, or restore them on another browser.</div></div>
+      </div>
+      <div class="panel" style="padding:16px;margin:8px 0 18px">
+        <div class="btn-row" style="justify-content:flex-start">
+          <button class="btn ghost small" id="backupExport" type="button">Export launcher backup</button>
+          <button class="btn ghost small" id="backupImportBtn" type="button">Import launcher backup</button>
+          <input id="backupImportFile" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted" id="backupStatus" role="status" style="margin:12px 0 0">Backups include settings, themes, saved servers, profiles and recent launches. Client HTML files and Supabase sign-in details are deliberately excluded.</p>
+      </div>
+      <div class="setting last">
+        <div><div class="s-title">Reset Abyss</div><div class="s-desc">Clears Abyss settings and any remembered client file. Your game saves are not touched.</div></div>
+        <button class="btn danger small" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" data-page="about" hidden>
+    <h2 class="page-title">About</h2>
+    <div class="panel prose">
+      <p>Abyss Client is a browser launcher for compatible Eaglercraft HTML builds, including supported releases based on Minecraft 1.8.8 and newer. It was built for people who want a tidy way to start the game from a browser, on a computer or a phone.</p>
+      <h3>What Abyss does</h3>
+      <ul>
+        <li>Lets you pick a local Eaglercraft <code>.html</code> build and label it with its Minecraft version.</li>
+        <li>Checks that the file looks like a web page and warns you if it does not look like Eaglercraft.</li>
+        <li>Runs the file in an isolated frame, or in a new tab, exactly as you provided it.</li>
+        <li>Reports loading and error states honestly.</li>
+      </ul>
+      <h3>What Abyss does not do</h3>
+      <ul>
+        <li>It does not include Minecraft, Eaglercraft, or any game assets.</li>
+        <li>It does not modify, patch, or repackage your client. Whatever file you pick is the file that runs.</li>
+        <li>It does not upload your file anywhere. Everything stays in your browser.</li>
+      </ul>
+      <h3>Where to get the client</h3>
+      <p>Abyss is not affiliated with Mojang, Microsoft, or the Eaglercraft developers. Use compatible Eaglercraft builds from sources you trust, and follow their license terms. Minecraft is a trademark of Mojang Synergies AB.</p>
+      <p class="muted">Abyss Client launcher v1.0.0</p>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section class="page" data-page="help" hidden>
+    <h2 class="page-title">Help</h2>
+    <div class="panel faq">
+      <details open><summary>How do I start the game?</summary>
+        <p>On the Play page, choose the Eaglercraft <code>.html</code> file for the version you want, then press Play. If you turned on “Remember my client file”, you only need to do this once per browser.</p></details>
+      <details><summary>The Play button is greyed out</summary>
+        <p>Play unlocks after you select a valid HTML file. Check that the file name ends in <code>.html</code> or <code>.htm</code> and is not empty.</p></details>
+      <details><summary>It says the file does not look like Eaglercraft</summary>
+        <p>Abyss scans the start of the file for Eaglercraft markers. If none are found, you get a warning but can still launch. Make sure you picked the single-file offline download, not a ZIP or a text file renamed to .html.</p></details>
+      <details><summary>Loading never finishes or I get a timeout</summary>
+        <p>Large clients can take a while on slow phones. Try again, raise the load timeout in Settings, or close other tabs. If it still fails, open the file directly in your browser to check that the file itself works.</p></details>
+      <details><summary>The screen is blank or the game will not start</summary>
+        <p>Some clients need WebGL 2 or WebAssembly. Use an up-to-date Chrome, Edge, Firefox or Safari, and make sure hardware acceleration is on.</p></details>
+      <details><summary>My mouse will not lock, or keys do nothing</summary>
+        <p>Click inside the game once to give it focus. In-page mode allows pointer lock. If your browser blocks the new tab, allow pop-ups for this site.</p></details>
+      <details><summary>Fullscreen does not work on my phone</summary>
+        <p>iPhone Safari does not support fullscreen for web pages. Add this site to your Home Screen, or use “New tab” mode.</p></details>
+      <details><summary>My worlds or settings disappeared</summary>
+        <p>Game saves live in your browser storage. Clearing site data, private browsing, or opening the client from a different address creates a separate save space. Keep using the same launch mode to keep the same saves.</p></details>
+      <details><summary>Is my file uploaded anywhere?</summary>
+        <p>No. Abyss runs entirely in your browser. There is no server and no analytics.</p></details>
+    </div>
+  </section>
+
 </main>
+
+<footer class="footer">Abyss Client is an independent launcher. Not affiliated with Mojang, Microsoft or Eaglercraft. Bring your own client file.</footer>
+
+<!-- Loading overlay -->
+<div class="overlay" id="loading" hidden role="dialog" aria-modal="true" aria-labelledby="loadTitle">
+  <div class="load-card">
+    <div class="spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 id="loadTitle">Starting client</h2>
+    <p id="loadText">Reading file…</p>
+    <div class="bar" id="loadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loadFill"></div></div>
+    <button class="btn ghost" id="loadCancel">Cancel</button>
+  </div>
 </div>
-<div class="playwrap" id="playwrap"><div class="playbar"><strong>ABYSS CLIENT <span style="color:#9c86ff">/ MINECRAFT 26.3</span></strong><div style="display:flex;gap:8px;align-items:center"><span id="gameStatus" style="color:#929bad;font-size:11px">Preparing runtime…</span><button id="reloadGame" type="button">↻ Reload</button><button id="fullscreenGame" type="button">⛶ Fullscreen</button><button id="closeGame">← Back to Abyss</button></div></div><iframe class="gameframe" id="gameframe" title="Minecraft 26.3 runtime" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" allowfullscreen></iframe></div>
+
+<!-- Error overlay -->
+<div class="overlay" id="errorBox" hidden role="alertdialog" aria-modal="true" aria-labelledby="errTitle">
+  <div class="load-card err">
+    <h2 id="errTitle">Could not start</h2>
+    <p id="errText"></p>
+    <div class="btn-row">
+      <button class="btn" id="errRetry">Try again</button>
+      <button class="btn ghost" id="errClose">Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- Game stage -->
+<div class="stage" id="stage" hidden>
+  <div class="stage-bar">
+    <button class="btn ghost small" id="stExit">Exit</button>
+    <span class="stage-title" id="stTitle">Eaglercraft 26.2</span>
+    <div class="stage-actions">
+      <button class="btn ghost small" id="stReload">Reload</button>
+      <button class="btn ghost small" id="stFull">Fullscreen</button>
+    </div>
+  </div>
+  <div class="stage-frame" id="stageFrame"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
 <script>
-const $=(s)=>document.querySelector(s);
-const views=[...document.querySelectorAll('.view')],nav=[...document.querySelectorAll('[data-view]')];
-const wrap=$('#playwrap'),frame=$('#gameframe'),status=$('#gameStatus');
-const STORE='abyss-client-settings-v2';
-const defaults={accent:'#8b5cf6',motion:'on',lastView:'home'};
-function readSettings(){try{return {...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch{return {...defaults}}}
-let settings=readSettings();
-function save(){try{localStorage.setItem(STORE,JSON.stringify(settings))}catch{}}
-function showView(id){if(!views.some(v=>v.id===id))id='home';views.forEach(v=>v.classList.toggle('active',v.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.view===id));settings.lastView=id;save();}
-function setAccent(color){settings.accent=color;document.documentElement.style.setProperty('--accent',color);document.querySelectorAll('[data-color]').forEach(b=>b.style.outline=b.dataset.color===color?'2px solid white':'none');save();}
-function setMotion(value){settings.motion=value;document.documentElement.classList.toggle('no-motion',value==='off');$('#motion').value=value;save();}
-nav.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.goto)));
-document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>setAccent(b.dataset.color)));
-$('#motion').addEventListener('change',e=>setMotion(e.target.value));
-function launch(){wrap.classList.add('open');document.body.style.overflow='hidden';if(!frame.src){status.textContent='Loading runtime…';frame.src='./game/26.3-wasm/index.html';}else status.textContent='Runtime page loaded';}
-function closeGame(){wrap.classList.remove('open');document.body.style.overflow='';}
-$('#playNow').addEventListener('click',launch);$('#playServers').addEventListener('click',launch);$('#closeGame').addEventListener('click',closeGame);
-frame.addEventListener('load',()=>{status.textContent='Runtime page loaded';status.style.color='#78d6a1';});
-$('#fullscreenGame').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await wrap.requestFullscreen();}catch{status.textContent='Fullscreen unavailable in this browser';status.style.color='#ffb86b';}});
-const reload=$('#reloadGame');if(reload)reload.addEventListener('click',()=>{status.textContent='Reloading runtime…';status.style.color='#929bad';frame.src=frame.src||'./game/26.3-wasm/index.html';if(frame.src)frame.contentWindow.location.reload();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('open')&&!document.fullscreenElement)closeGame();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='enter'){e.preventDefault();launch();}});
-$('#resetSettings')?.addEventListener('click',()=>{settings={...defaults};setAccent(defaults.accent);setMotion(defaults.motion);showView('settings');});
-setAccent(settings.accent);setMotion(settings.motion);showView(settings.lastView||'home');
+/* Abyss Client — static multi-version launcher for user-supplied Eaglercraft HTML builds.
+   No Minecraft/Eaglercraft code or assets are included. */
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const MAX_SNIFF = 4 * 1024 * 1024;           // bytes scanned from the start of the file
+  const MAX_SIZE = 600 * 1024 * 1024;          // refuse absurdly large files
+  const SETTINGS_KEY = "abyss.settings.v1";
+  const DEFAULTS = { mode: "embed", full: false, remember: true, anim: true, glow: 60, timeout: 0, theme:"abyss", accent:"#e5192d", themeStyle:"glass", themeBackground:"" };
+
+  const el = {
+    input: $("fileInput"), drop: $("dropzone"), choose: $("chooseBtn"), customVersion: $("customVersion"),
+    name: $("fileName"), meta: $("fileMeta"),
+    status: $("status"), statusText: $("statusText"),
+    play: $("playBtn"), playSub: $("playSub"), clear: $("clearBtn"), version: $("version"),
+    loading: $("loading"), loadText: $("loadText"), loadBar: $("loadBar"), loadCancel: $("loadCancel"),
+    errBox: $("errorBox"), errText: $("errText"), errRetry: $("errRetry"), errClose: $("errClose"),
+    stage: $("stage"), stageFrame: $("stageFrame"), stTitle: $("stTitle"),
+    stExit: $("stExit"), stReload: $("stReload"), stFull: $("stFull"),
+    toast: $("toast"),
+  };
+
+  const state = { file: null, ok: false, blobUrl: null, iframe: null, timer: null, token: 0, tabWin: null, clientId: null, bundledRuntime: false };
+
+  function selectedVersion() {
+    if (el.version.value === "custom") return el.customVersion.value.trim() || "Custom version";
+    if (el.version.value === "auto") return state.detectedVersion || "Version not detected";
+    return el.version.value;
+  }
+  function updateVersionUI() {
+    el.customVersion.hidden = el.version.value !== "custom";
+    if (state.ok) el.playSub.textContent = "Launch Eaglercraft " + selectedVersion();
+  }
+  function detectVersion(source, filename = "") {
+    // Prefer a version explicitly present in the filename (e.g. 26.3-wasm.html).
+    // This avoids mistaking unrelated numbers inside bundled scripts for a game version.
+    const name = String(filename).toLowerCase();
+    const fileVersion = name.match(/(?:^|[^0-9])((?:1\.\d{1,2}(?:\.\d{1,2})?)|(?:\d{2}\.\d{1,2}(?:\.\d{1,2})?))(?=[^0-9]|$)/);
+    if (fileVersion) return fileVersion[1];
+    const text = String(source).toLowerCase();
+    const known = ["1.12.2", "1.8.8", "26.2", "26.3"];
+    for (const version of known) {
+      const escaped = version.replace(/\./g, "\\.");
+      const pattern = new RegExp("(^|[^0-9.])" + escaped + "([^0-9.]|$)");
+      if (pattern.test(text)) return version;
+    }
+    return "";
+  }
+  state.detectedVersion = "";
+
+  /* ---------- Storage helpers (all guarded: storage can be blocked) ---------- */
+  let settings = { ...DEFAULTS };
+  try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}")); } catch (_) {}
+  const saveSettings = () => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (_) {} };
+
+  const idb = {
+    open() {
+      return new Promise((res, rej) => {
+        if (!window.indexedDB) return rej(new Error("IndexedDB unavailable"));
+        const r = indexedDB.open("abyss-launcher", 2);
+        r.onupgradeneeded = () => {
+          const db = r.result;
+          if (!db.objectStoreNames.contains("files")) db.createObjectStore("files");
+          if (!db.objectStoreNames.contains("clients")) db.createObjectStore("clients", { keyPath: "id" });
+        };
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      });
+    },
+    async run(mode, fn) {
+      const db = await this.open();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(["files", "clients"], mode);
+        const req = fn(tx.objectStore("files"));
+        tx.oncomplete = () => { db.close(); res(req && req.result); };
+        tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); };
+      });
+    },
+    put(file) { return this.run("readwrite", (s) => s.put(file, "client")); },
+    get() { return this.run("readonly", (s) => s.get("client")); },
+    del() { return this.run("readwrite", (s) => s.delete("client")); },
+    saveClient(record) { return this.run("readwrite", (s) => s.put(record, record.id)); },
+    async getClients() { const rows = await this.run("readonly", (s) => s.getAll()); return (rows || []).filter((row) => row && row.id && row.file); },
+    removeClient(id) { return this.run("readwrite", (s) => s.delete(id)); },
+    async wipe() { try { await this.del(); } catch (_) {} },
+  };
+
+  /* ---------- UI helpers ---------- */
+  let toastTimer;
+  function toast(msg) {
+    el.toast.textContent = msg; el.toast.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => (el.toast.hidden = true), 3200);
+  }
+  function setStatus(kind, text) { el.status.dataset.state = kind; el.statusText.textContent = text; }
+  function fmtSize(b) {
+    if (b < 1024) return b + " B";
+    if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+    return (b / 1048576).toFixed(1) + " MB";
+  }
+
+  /* ---------- Routing / navigation ---------- */
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const links = [...document.querySelectorAll("[data-link]")];
+  let modrinthAutoStarted = false;
+  function route() {
+    let id = (location.hash || "#home").slice(1);
+    if (!pages.some((p) => p.dataset.page === id)) id = "home";
+    pages.forEach((p) => (p.hidden = p.dataset.page !== id));
+    links.forEach((a) => { a.classList.toggle("active", a.dataset.link === id); a.toggleAttribute("aria-current", a.dataset.link === id); });
+    closeMenu();
+    window.scrollTo(0, 0);
+    if (id === "modrinth" && !modrinthAutoStarted) {
+      modrinthAutoStarted = true;
+      searchModrinth();
+    }
+  }
+  const burger = $("burger"), nav = $("nav");
+  function closeMenu() { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".topbar")) closeMenu(); });
+  links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const target = link.dataset.link;
+      if (!target || !pages.some((page) => page.dataset.page === target)) return;
+      event.preventDefault();
+      if (location.hash !== "#" + target) location.hash = "#" + target;
+      route();
+    });
+  });
+  window.addEventListener("hashchange", route);
+
+  /* ---------- File selection ---------- */
+  async function setFile(file, { fromStore = false, fromLibrary = false, clientId = null } = {}) {
+    if (!file) return;
+    const token = ++state.token;
+    state.file = null; state.ok = false;
+    el.name.textContent = file.name; el.meta.textContent = fmtSize(file.size);
+    el.drop.classList.add("has-file");
+    el.clear.hidden = false;
+    el.play.disabled = true; el.playSub.textContent = "Checking file…";
+    setStatus("busy", "Checking file…");
+
+    if (!/\.html?$/i.test(file.name)) return rejectFile("That is not an .html file. Choose a single-file Eaglercraft HTML build.");
+    if (file.size === 0) return rejectFile("That file is empty.");
+    if (file.size > MAX_SIZE) return rejectFile("That file is larger than 600 MB, which is too big to run in a browser tab.");
+
+    let head = "";
+    try { head = (await file.slice(0, MAX_SNIFF).text()).toLowerCase(); }
+    catch (e) { return rejectFile("Your browser could not read that file. Pick it again."); }
+    if (token !== state.token) return; // a newer selection replaced this one
+
+    if (!/<!doctype html|<html|<head|<body|<script/.test(head))
+      return rejectFile("That file does not look like a web page. Make sure you picked the single-file Eaglercraft HTML, not a ZIP or text file.");
+
+    state.file = file; state.ok = true; state.clientId = clientId;
+    state.detectedVersion = detectVersion(head, file.name);
+    el.play.disabled = false;
+    updateVersionUI();
+    const wasmClient = /wasm/i.test(file.name) || /webassembly|wasm/i.test(head);
+    const looksEagler = /eaglercraft|eagler|gx\s*client|gxclient/.test(head)
+      || /(?:^|[-_.])gx(?:[-_.]|$)/i.test(file.name)
+      || (wasmClient && /^26\.3$/.test(state.detectedVersion));
+    if (!looksEagler) setStatus("warn", "Ready, but this file does not identify itself as an Eaglercraft/GX client. Abyss will still let you try launching it.");
+    else if (wasmClient) setStatus("ready", "WASM client detected" + (state.detectedVersion ? " (" + state.detectedVersion + ")" : "") + ". Abyss will open the file in a new tab, but cannot verify the client build.");
+    else if (el.version.value === "auto" && !state.detectedVersion) setStatus("warn", "Client markers found. Version could not be detected automatically; choose it from the version list if you know it.");
+    else setStatus("ready", "Client markers found. The launcher cannot independently verify the build or its exact version.");
+
+    if (!fromStore && !fromLibrary) {
+      const record = { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), name: file.name, version: state.detectedVersion || selectedVersion(), file, addedAt: Date.now() };
+      state.clientId = record.id;
+      idb.saveClient(record).then(renderClientLibrary).catch(() => toast("Could not save this client to your library."));
+      if (settings.remember) idb.put(file).catch(() => toast("Could not remember this file on this device."));
+    }
+  }
+  function rejectFile(msg) {
+    state.file = null; state.ok = false;
+    el.drop.classList.remove("has-file");
+    el.play.disabled = true; el.playSub.textContent = "Choose a client file first";
+    setStatus("error", msg);
+  }
+  function clearFile() {
+    state.token++; state.file = null; state.ok = false; el.input.value = "";
+    el.name.textContent = "No file selected";
+    el.meta.textContent = "Tap to choose, or drop an .html file here";
+    el.drop.classList.remove("has-file"); el.clear.hidden = true;
+    el.play.disabled = true; el.playSub.textContent = "Choose a client file first";
+    state.detectedVersion = "";
+    setStatus("empty", "Select a compatible Eaglercraft HTML file to begin.");
+    idb.wipe();
+  }
+
+  el.drop.addEventListener("click", () => el.input.click());
+  el.drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.input.click(); } });
+  el.choose.addEventListener("click", (e) => { e.stopPropagation(); el.input.click(); });
+  el.input.addEventListener("change", () => { if (el.input.files[0]) setFile(el.input.files[0]); });
+  el.clear.addEventListener("click", clearFile);
+  ["dragenter", "dragover"].forEach((t) => el.drop.addEventListener(t, (e) => { e.preventDefault(); el.drop.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((t) => el.drop.addEventListener(t, (e) => { e.preventDefault(); el.drop.classList.remove("drag"); }));
+  el.drop.addEventListener("drop", (e) => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) setFile(f); });
+  el.version.addEventListener("change", updateVersionUI);
+  el.customVersion.addEventListener("input", updateVersionUI);
+
+  /* ---------- Launch ---------- */
+  function makeBlobUrl() {
+    if (state.blobUrl) URL.revokeObjectURL(state.blobUrl);
+    state.blobUrl = URL.createObjectURL(state.file.slice(0, state.file.size, "text/html"));
+    return state.blobUrl;
+  }
+  function showLoading(text, determinate) {
+    el.errBox.hidden = true; el.loading.hidden = false;
+    el.loadText.textContent = text;
+    el.loadBar.classList.toggle("indeterminate", !determinate);
+    $("loadFill").style.width = "";
+    el.loadBar.removeAttribute("aria-valuenow");
+  }
+  function showError(msg) {
+    clearTimeout(state.timer);
+    el.loading.hidden = true; el.errText.textContent = msg; el.errBox.hidden = false; el.errRetry.focus();
+  }
+  function teardownFrame() {
+    clearTimeout(state.timer);
+    if (state.iframe) { state.iframe.onload = state.iframe.onerror = null; state.iframe.src = "about:blank"; state.iframe.remove(); state.iframe = null; }
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  function launchBundledRuntime() {
+    teardownFrame();
+    state.bundledRuntime = true;
+    showLoading("Starting Minecraft 26.3 WASM…", false);
+    el.stTitle.textContent = "Abyss Client — Minecraft 26.3 WASM";
+    el.stage.hidden = false;
+    const f = document.createElement("iframe");
+    f.title = "Minecraft 26.3 WASM";
+    f.setAttribute("allow", "fullscreen; autoplay; clipboard-read; clipboard-write; gamepad");
+    f.setAttribute("allowfullscreen", "");
+    f.style.cssText = "width:100%;height:100%;border:0;background:#000";
+    const myToken = ++state.token;
+    f.onload = () => {
+      if (myToken !== state.token || state.iframe !== f) return;
+      clearTimeout(state.timer);
+      el.loading.hidden = true;
+      try { f.contentWindow.focus(); } catch (_) {}
+      setStatus("ready", "Minecraft 26.3 runtime page loaded.");
+      if (settings.full) goFullscreen();
+    };
+    f.onerror = () => showError("The built-in Minecraft runtime could not be loaded. Check your connection and try again.");
+    state.iframe = f;
+    el.stageFrame.appendChild(f);
+    f.src = "./game/26.3-wasm/index.html";
+    const secs = Number(settings.timeout);
+    if (secs > 0) state.timer = setTimeout(() => {
+      if (el.loading.hidden) return;
+      teardownFrame(); el.stage.hidden = true;
+      showError("Minecraft 26.3 is taking longer than expected. Increase the load timeout in Settings or disable it.");
+    }, secs * 1000);
+  }
+
+  function launch() {
+    if (!state.ok || !state.file) return setStatus("error", "Choose an Eaglercraft HTML file first.");
+    if (!window.Blob || !window.URL || !URL.createObjectURL) return showError("This browser cannot run local files. Use a current Chrome, Edge, Firefox or Safari.");
+
+    // Abyss always opens clients in a separate tab.
+    launchTab();
+  }
+
+  function launchTab() {
+    let url;
+    try { url = makeBlobUrl(); } catch (e) { return showError("Could not prepare the file: " + e.message); }
+    const w = window.open(url, "_blank");
+    if (!w) return showError("Your browser blocked the new tab. Allow pop-ups for this site, or switch Launch mode to “In this page” in Settings.");
+    state.tabWin = w;
+    recordRecentPlay();
+    setStatus("ready", "Client opened in a new tab. Keep this tab open while you play.");
+    toast("Opened in a new tab");
+  }
+
+  function launchEmbedded() {
+    teardownFrame();
+    let url;
+    try { url = makeBlobUrl(); } catch (e) { return showError("Could not prepare the file: " + e.message); }
+
+    showLoading("Starting " + state.file.name + "…", false);
+    el.stTitle.textContent = "Eaglercraft " + selectedVersion() + " — " + state.file.name;
+    el.stage.hidden = false;
+
+    const f = document.createElement("iframe");
+    f.title = "Eaglercraft " + selectedVersion();
+    f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-orientation-lock");
+    f.setAttribute("allow", "fullscreen; autoplay; clipboard-read; clipboard-write; gamepad");
+    f.setAttribute("allowfullscreen", "");
+    const myToken = ++state.token;
+    f.onload = () => {
+      if (myToken !== state.token || state.iframe !== f) return;
+      clearTimeout(state.timer);
+      let empty = false;
+      try { const d = f.contentDocument; empty = !d || !d.documentElement || (!d.body || !d.body.firstElementChild); } catch (_) {}
+      if (empty) { teardownFrame(); el.stage.hidden = true; return showError("The file loaded but produced an empty page. It may be corrupted or not a complete client."); }
+      el.loading.hidden = true;
+      try { f.contentWindow.focus(); } catch (_) {}
+      if (settings.full) goFullscreen();
+    };
+    f.onerror = () => showError("The browser failed to load the client file.");
+    state.iframe = f;
+    el.stageFrame.appendChild(f);
+    f.src = url;
+
+    const secs = Number(settings.timeout);
+    if (secs > 0) state.timer = setTimeout(() => {
+      if (el.loading.hidden) return;
+      teardownFrame(); el.stage.hidden = true;
+      showError("The client did not finish loading within " + secs + " seconds. Large clients can be slow on phones. Try again, raise the timeout in Settings, or use New tab mode.");
+    }, secs * 1000);
+  }
+
+  function exitStage() {
+    state.token++; teardownFrame();
+    el.loading.hidden = true; el.stage.hidden = true;
+  }
+  function goFullscreen() {
+    const t = el.stage;
+    if (document.fullscreenElement) return document.exitFullscreen().catch(() => {});
+    const req = t.requestFullscreen || t.webkitRequestFullscreen;
+    if (!req) return toast("Fullscreen is not supported here. Try New tab mode or add the site to your Home Screen.");
+    Promise.resolve(req.call(t)).catch(() => toast("Fullscreen was blocked by the browser."));
+  }
+
+  $("launchBuiltIn").addEventListener("click", launchBundledRuntime);\n  el.play.addEventListener("click", launch);
+  el.loadCancel.addEventListener("click", exitStage);
+  el.errRetry.addEventListener("click", () => { el.errBox.hidden = true; launch(); });
+  el.errClose.addEventListener("click", () => { el.errBox.hidden = true; exitStage(); });
+  el.stExit.addEventListener("click", exitStage);
+  el.stReload.addEventListener("click", () => state.bundledRuntime ? launchBundledRuntime() : launchEmbedded());
+  el.stFull.addEventListener("click", goFullscreen);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !el.errBox.hidden) el.errClose.click(); });
+  window.addEventListener("beforeunload", (e) => { if (!el.stage.hidden) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- Settings UI ---------- */
+  const ui = {
+    mode: $("setMode"), full: $("setFull"), remember: $("setRemember"),
+    anim: $("setAnim"), glow: $("setGlow"), timeout: $("setTimeout"),
+    theme: $("themePreset"), accent: $("themeAccent"), themeStyle: $("themeStyle"), themeBackground: $("themeBackground"),
+  };
+  const themePresets = {
+    abyss:{accent:"#e5192d",bg:"#050507",panel:"#0d0d12",line:"#2a1519"},
+    void:{accent:"#9b5cff",bg:"#080510",panel:"#140d20",line:"#38204d"},
+    ocean:{accent:"#168cff",bg:"#030a12",panel:"#0a1520",line:"#123a55"},
+    ghost:{accent:"#d8e0e8",bg:"#07090c",panel:"#11151a",line:"#343b45"},
+    toxic:{accent:"#8bdc28",bg:"#060a05",panel:"#10170c",line:"#31491c"},
+    galaxy:{accent:"#d05cff",bg:"#080512",panel:"#151022",line:"#3d2858"}
+  };
+  function applyTheme(){
+    const preset=themePresets[settings.theme]||themePresets.abyss;
+    const accent=settings.theme==="custom"?(settings.accent||"#e5192d"):preset.accent;
+    const root=document.documentElement;
+    root.style.setProperty("--accent",accent);
+    root.style.setProperty("--accent-hi",accent);
+    root.style.setProperty("--accent-deep",accent);
+    root.style.setProperty("--red",accent);
+    root.style.setProperty("--red-hi",accent);
+    root.style.setProperty("--red-deep",accent);
+    root.style.setProperty("--bg",preset.bg);
+    root.style.setProperty("--panel",preset.panel);
+    root.style.setProperty("--panel-2",settings.themeStyle==="solid"?preset.panel:(preset.panel+"ee"));
+    root.style.setProperty("--theme-panel",preset.panel);
+    root.style.setProperty("--theme-line",preset.line);
+    document.body.classList.toggle("theme-solid",settings.themeStyle==="solid");
+    document.body.classList.toggle("theme-minimal",settings.themeStyle==="minimal");
+    root.style.setProperty("--line",preset.line);
+    root.style.setProperty("--red-hi",accent);
+    root.style.setProperty("--glow",String(settings.glow/100));
+    const vignette=document.querySelector(".vignette");
+    const rgb=hex=>{const value=parseInt(String(hex).replace("#",""),16);return [(value>>16)&255,(value>>8)&255,value&255].join(",");};
+    const accentRgb=rgb(accent);
+    if(vignette){vignette.style.backgroundImage=settings.themeBackground?'linear-gradient(rgba(4,4,8,.58),rgba(4,4,8,.72)),url("'+settings.themeBackground+'")':'radial-gradient(ellipse at 50% 0%,rgba('+accentRgb+',calc(var(--glow)*.22)),transparent 55%),radial-gradient(ellipse at 50% 120%,rgba('+accentRgb+',calc(var(--glow)*.32)),transparent 60%),radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65))';vignette.style.backgroundSize=settings.themeBackground?'cover':'auto';vignette.style.backgroundPosition='center';}
+    if(typeof background!=="undefined")background.setTheme(preset.bg,accent);
+    const preview=$("themePreview");if(preview)preview.style.background="linear-gradient(110deg,"+accent+","+accent+")";
+    if(ui.theme)ui.theme.value=settings.theme||"abyss";
+    if(ui.accent)ui.accent.value=accent;
+    if(ui.themeStyle)ui.themeStyle.value=settings.themeStyle||"glass";
+  }
+  ui.theme?.addEventListener("change",()=>{settings.theme=ui.theme.value;saveSettings();applyTheme();});
+  ui.accent?.addEventListener("input",()=>{settings.theme="custom";settings.accent=ui.accent.value;saveSettings();applyTheme();});
+  ui.themeStyle?.addEventListener("change",()=>{settings.themeStyle=ui.themeStyle.value;saveSettings();applyTheme();});
+  ui.themeBackground?.addEventListener("change",async()=>{
+    const file=ui.themeBackground.files?.[0];if(!file)return;
+    if(file.size>1.5*1024*1024){toast("Choose an image smaller than 1.5 MB.");ui.themeBackground.value="";return;}
+    if(!/^image\/(png|jpeg|webp)$/.test(file.type)){toast("Choose a PNG, JPG or WebP image.");return;}
+    const reader=new FileReader();reader.onload=()=>{settings.themeBackground=String(reader.result);saveSettings();applyTheme();toast("Theme background saved.");};reader.readAsDataURL(file);
+  });
+  $("themeClearBackground").onclick=()=>{settings.themeBackground="";saveSettings();applyTheme();ui.themeBackground.value="";};
+  $("themeReset").onclick=()=>{settings.theme="abyss";settings.accent="#e5192d";settings.themeStyle="glass";settings.themeBackground="";saveSettings();applyTheme();toast("Theme reset.");};
+  const sidebarToggle=$("sidebarToggle");
+  sidebarToggle.addEventListener("click",()=>{
+    if(window.matchMedia("(min-width:721px)").matches){
+      const collapsed=document.body.classList.toggle("sidebar-collapsed");
+      try{localStorage.setItem("abyss.sidebar.collapsed",String(collapsed));}catch(_){}
+      sidebarToggle.setAttribute("aria-expanded",String(!collapsed));
+      sidebarToggle.setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");
+      sidebarToggle.title=collapsed?"Expand sidebar":"Collapse sidebar";
+    }else location.hash="#home";
+  });
+  try{if(localStorage.getItem("abyss.sidebar.collapsed")==="true"&&window.matchMedia("(min-width:721px)").matches){document.body.classList.add("sidebar-collapsed");sidebarToggle.setAttribute("aria-expanded","false");sidebarToggle.setAttribute("aria-label","Expand sidebar");}}catch(_){}
+  function applySettings() {
+    ui.mode.value = settings.mode; ui.full.checked = !!settings.full; ui.remember.checked = !!settings.remember;
+    ui.anim.checked = !!settings.anim; ui.glow.value = settings.glow; ui.timeout.value = String(settings.timeout);
+    document.documentElement.style.setProperty("--glow", String(settings.glow / 100));
+    background.enable(settings.anim);
+    applyTheme();
+  }
+  ui.mode.onchange = () => { settings.mode = ui.mode.value; saveSettings(); };
+  ui.full.onchange = () => { settings.full = ui.full.checked; saveSettings(); };
+  ui.timeout.onchange = () => { settings.timeout = Number(ui.timeout.value); saveSettings(); };
+  ui.anim.onchange = () => { settings.anim = ui.anim.checked; saveSettings(); applySettings(); };
+  ui.glow.oninput = () => { settings.glow = Number(ui.glow.value); saveSettings(); applySettings(); };
+  ui.remember.onchange = () => {
+    settings.remember = ui.remember.checked; saveSettings();
+    if (!settings.remember) idb.wipe();
+    else if (state.file) idb.put(state.file).catch(() => toast("Could not remember this file on this device."));
+  };
+  $("resetBtn").onclick = async () => {
+    if (!window.confirm("Reset Abyss settings and forget the remembered client file?")) return;
+    settings = { ...DEFAULTS }; saveSettings(); await idb.wipe(); clearFile(); applySettings(); toast("Abyss was reset");
+  };
+
+  /* ---------- Animated background: rising embers over a slow vortex ---------- */
+  const background = (() => {
+    const c = $("bg"), ctx = c.getContext("2d");
+    let w = 0, h = 0, dpr = 1, parts = [], raf = 0, on = false, t = 0;
+    let themeBg = "#050507", themeAccent = "#e5192d";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function setTheme(bg,accent){themeBg=bg||"#050507";themeAccent=accent||"#e5192d";if(!on)drawStill();}
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.width = Math.floor(innerWidth * dpr); h = c.height = Math.floor(innerHeight * dpr);
+      const n = Math.min(90, Math.floor((innerWidth * innerHeight) / 18000));
+      parts = Array.from({ length: n }, () => spawn(true));
+    }
+    function spawn(anywhere) {
+      return { x: Math.random() * w, y: anywhere ? Math.random() * h : h + 10, r: (0.6 + Math.random() * 1.8) * dpr,
+               v: (0.2 + Math.random() * 0.7) * dpr, d: Math.random() * 6.28, a: 0.25 + Math.random() * 0.6 };
+    }
+    function drawStill() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = themeBg; ctx.fillRect(0, 0, w, h);
+      rings();
+    }
+    function rings() {
+      const cx = w / 2, cy = h * 0.38, base = Math.min(w, h) * 0.18;
+      ctx.lineWidth = 1 * dpr;
+      for (let i = 0; i < 6; i++) {
+        const r = base + i * base * 0.55, wob = Math.sin(t * 0.0004 + i) * 0.04 + 1;
+        ctx.strokeStyle = "rgba(" + parseInt(themeAccent.slice(1,3),16) + "," + parseInt(themeAccent.slice(3,5),16) + "," + parseInt(themeAccent.slice(5,7),16) + "," + (0.1 - i * 0.014) + ")";
+        ctx.beginPath(); ctx.ellipse(cx, cy, r * wob, r * 0.42 * wob, t * 0.00006 * (i % 2 ? 1 : -1), 0, 6.283); ctx.stroke();
+      }
+    }
+    function frame(ts) {
+      t = ts; ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = themeBg; ctx.fillRect(0, 0, w, h);
+      rings();
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        p.y -= p.v; p.x += Math.sin(p.d + ts * 0.0008) * 0.35 * dpr;
+        if (p.y < -10) parts[i] = spawn(false);
+        const fade = Math.min(1, p.y / (h * 0.5));
+        ctx.beginPath(); ctx.fillStyle = "rgba(" + parseInt(themeAccent.slice(1,3),16) + "," + parseInt(themeAccent.slice(3,5),16) + "," + parseInt(themeAccent.slice(5,7),16) + "," + (p.a * fade).toFixed(3) + ")";
+        ctx.shadowColor = themeAccent; ctx.shadowBlur = 8 * dpr;
+        ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (!raf) raf = requestAnimationFrame(frame); }
+    function stop() { cancelAnimationFrame(raf); raf = 0; }
+    function enable(v) {
+      on = v && !reduce.matches; stop(); size();
+      if (on && !document.hidden) start(); else drawStill();
+    }
+    window.addEventListener("resize", () => { size(); if (!on) drawStill(); });
+    document.addEventListener("visibilitychange", () => { if (!on) return; document.hidden ? stop() : start(); });
+    return { enable, setTheme };
+  })();
+
+
+  /* ---------- GX premade catalogue ---------- */
+  const GX_CATALOG = [
+    ["26.3 (u0) WASM","Minecraft 26.3","release","game/26.3-wasm/index.html"],
+    ["26.2 (u1) WASM","Minecraft 26.2","release","game/26.2-wasm/index.html"],
+    ["26.1.2 (u1) WASM","Minecraft 26.1.2","release","game/26.1.2-wasm/index.html"],
+    ["1.21.11 (u1) WASM","Minecraft 1.21.11","release","game/1.21.11-wasm/index.html"],
+    ["1.21.11 (u1)","Minecraft 1.21.11","release","game/1.21.11/index.html"],
+    ["1.20.6 (u0) WASM","Minecraft 1.20.6","release","game/1.20.6-wasm/index.html"],
+    ["1.19.4 (u0) WASM","Minecraft 1.19.4","release","game/1.19.4-wasm/index.html"],
+    ["1.19.4 (u0)","Minecraft 1.19.4","release","game/1.19.4/index.html"],
+    ["1.17.1 (u1) WASM","Minecraft 1.17.1","release","game/1.17.1-wasm/index.html"],
+    ["1.16.5 (u3) WASM","Minecraft 1.16.5","release","game/1.16.5-wasm/index.html"],
+    ["1.16.5 (u3)","Minecraft 1.16.5","release","game/1.16.5/index.html"],
+    ["1.15.2 (u1) WASM","Minecraft 1.15.2","release","game/1.15.2-wasm/index.html"],
+    ["1.14.4 (u1) WASM","Minecraft 1.14.4","release","game/1.14.4-wasm/index.html"],
+    ["1.14.4 (u1)","Minecraft 1.14.4","release","game/1.14.4/index.html"],
+    ["1.13.2 (u1) WASM","Minecraft 1.13.2","release","game/1.13.2-wasm/index.html"],
+    ["1.13.2 (u1)","Minecraft 1.13.2","release","game/1.13.2/index.html"],
+    ["1.12.2 (u3) WASM","Minecraft 1.12.2","release","game/1.12.2-wasm/index.html"],
+    ["1.12.2 (u3)","Minecraft 1.12.2","release","game/1.12.2/index.html"],
+    ["1.9.4 (u0) WASM","Minecraft 1.9.4","release","game/1.9.4-wasm/index.html"],
+    ["1.9.4 (u0)","Minecraft 1.9.4","release","game/1.9.4/index.html"],
+    ["1.8.8 (u53) WASM","Minecraft 1.8.8","release","game/1.8.8-wasm/index.html"],
+    ["1.8.8 (u53)","Minecraft 1.8.8","release","game/1.8.8/index.html"],
+    ["1.7.10 (u0)","Minecraft 1.7.10","release","game/1.7.10/index.html"],
+    ["1.6.4","Minecraft 1.6.4","release","game/1.6.4/index.html"],
+    ["1.5.2 WASM","Minecraft 1.5.2","release","game/1.5.2-wasm/index.html"],
+    ["1.5.2 (sp2.01)","Minecraft 1.5.2","release","game/1.5.2/index.html"],
+    ["1.4.7 WASM","Minecraft 1.4.7","release","game/1.4.7-wasm/index.html"],
+    ["1.4.7","Minecraft 1.4.7","release","game/1.4.7/index.html"],
+    ["1.3.2 WASM","Minecraft 1.3.2","release","game/1.3.2-wasm/index.html"],
+    ["1.2.5 WASM","Minecraft 1.2.5","release","game/1.2.5-wasm/index.html"],
+    ["1.2.5","Minecraft 1.2.5","release","game/1.2.5/index.html"],
+    ["1.2.3 WASM","Minecraft 1.2.3","release","game/1.2.3-wasm/index.html"],
+    ["1.2.3","Minecraft 1.2.3","release","game/1.2.3/index.html"],
+    ["1.1","Minecraft 1.1","release","game/1.1/index.html"],
+    ["1.0 WASM","Minecraft 1.0","release","game/1.0-wasm/index.html"],
+    ["1.0","Minecraft 1.0","release","game/1.0/index.html"],
+    ["Beta 1.9 Pre 5 WASM","Minecraft Beta 1.9 Pre-release 5","beta","game/beta-1.9-wasm/index.html"],
+    ["Beta 1.9 Pre 5","Minecraft Beta 1.9 Pre-release 5","beta","game/beta-1.9/index.html"],
+    ["Beta 1.8.1 WASM","Minecraft Beta 1.8.1","beta","game/beta-1.8.1-wasm/index.html"],
+    ["Beta 1.8.1","Minecraft Beta 1.8.1","beta","game/beta-1.8.1/index.html"],
+    ["Beta 1.7.3","Minecraft Beta 1.7.3","beta","game/beta-1.7.3/index.html"],
+    ["Beta 1.6.4","Minecraft Beta 1.6.4","beta","game/beta-1.6.4/index.html"],
+    ["Beta 1.5","Minecraft Beta 1.5","beta","game/beta-1.5/index.html"],
+    ["Beta 1.4","Minecraft Beta 1.4","beta","game/beta-1.4/index.html"],
+    ["Beta 1.3 WASM","Minecraft Beta 1.3","beta","game/beta-1.3-wasm/index.html"],
+    ["Beta 1.3","Minecraft Beta 1.3","beta","game/beta-1.3/index.html"],
+    ["Beta 1.2","Minecraft Beta 1.2","beta","game/beta-1.2/index.html"],
+    ["Beta 1.1","Minecraft Beta 1.1","beta","game/beta-1.1/index.html"],
+    ["Beta 1.0.2 WASM","Minecraft Beta 1.0.2","beta","game/beta-1.0.2/index.html"],
+    ["Beta 1.0","Minecraft Beta 1.0","beta","game/beta-1.0/index.html"],
+    ["Alpha 1.2.6 WASM","Minecraft Alpha 1.2.6","classic","game/alpha-1.2.6-wasm/index.html"],
+    ["Alpha 1.2.6","Minecraft Alpha 1.2.6","classic","game/alpha-1.2.6/index.html"],
+    ["Alpha 1.1.2_01","Minecraft Alpha 1.1.2_01","classic","game/alpha-1.1.2_01/index.html"],
+    ["Alpha 1.0.16_02 WASM","Minecraft Alpha 1.0.16_02","classic","game/alpha-1.0.16_02-wasm/index.html"],
+    ["Alpha 1.0.6_03","Minecraft Alpha 1.0.6_03","classic","game/alpha-1.0.6_03/index.html"],
+    ["Alpha 1.0.4","Minecraft Alpha 1.0.4","classic","game/alpha-1.0.4/index.html"],
+    ["Alpha 1.0.1_01","Minecraft Alpha 1.0.1_01","classic","game/alpha-1.0.1_01/index.html"],
+    ["Infdev WASM","Minecraft Infdev","classic","game/infdev-wasm/index.html"],
+    ["Indev 20100223 WASM","Minecraft Indev 20100223","classic","game/indev-20100223-wasm/index.html"],
+    ["Indev 20100219 WASM","Minecraft Indev 20100219","classic","game/indev-20100219-wasm/index.html"],
+    ["Indev 20100214 WASM","Minecraft Indev 20100214","classic","game/indev-20100214-wasm/index.html"],
+    ["Indev 20100214","Minecraft Indev 20100214","classic","game/indev-20100214/index.html"],
+    ["Indev","Minecraft Indev","classic","game/indev/index.html"],
+    ["4K","Minecraft 4K","classic","game/4k/index.html"],
+    ["Classic 0.3.0 WASM","Minecraft Classic 0.3.0","classic","game/classic-0.3.0-wasm/index.html"],
+    ["Classic 0.0.25a_05 WASM","Minecraft Classic 0.0.25a_05","classic","game/classic-0.0.25a-05-wasm/index.html"],
+    ["Classic 0.0.24a_03 WASM","Minecraft Classic 0.0.24a_03","classic","game/classic-0.0.24a-03-wasm/index.html"],
+    ["Classic 0.0.23a_01 WASM","Minecraft Classic 0.0.23a_01","classic","game/classic-0.0.23a-01-wasm/index.html"],
+    ["Classic 0.0.22a_05 WASM","Minecraft Classic 0.0.22a_05","classic","game/classic-0.0.22a-05-wasm/index.html"],
+    ["Classic 0.0.21a WASM","Minecraft Classic 0.0.21a","classic","game/classic-0.0.21a-wasm/index.html"],
+    ["Classic 0.0.20a_02 WASM","Minecraft Classic 0.0.20a_02","classic","game/classic-0.0.20a-02-wasm/index.html"],
+    ["Classic 0.0.19a_06 WASM","Minecraft Classic 0.0.19a_06","classic","game/classic-0.0.19a-06-wasm/index.html"],
+    ["Classic 0.0.18a_02 WASM","Minecraft Classic 0.0.18a_02","classic","game/classic-0.0.18a-02-wasm/index.html"],
+    ["Classic 0.0.17a WASM","Minecraft Classic 0.0.17a","classic","game/classic-0.0.17a-wasm/index.html"],
+    ["Classic 0.0.16a_02 WASM","Minecraft Classic 0.0.16a_02","classic","game/classic-0.0.16a-02-wasm/index.html"],
+    ["Classic 0.0.15a WASM","Minecraft Classic 0.0.15a","classic","game/classic-0.0.15a-wasm/index.html"],
+    ["Classic 0.0.14a_08 WASM","Minecraft Classic 0.0.14a_08","classic","game/classic-0.0.14a-08-wasm/index.html"],
+    ["Classic 0.0.13a_03 WASM","Minecraft Classic 0.0.13a_03","classic","game/classic-0.0.13a-03-wasm/index.html"],
+    ["Classic 0.0.12a_03 WASM","Minecraft Classic 0.0.12a_03","classic","game/classic-0.0.12a-03-wasm/index.html"],
+    ["Classic 0.0.11a WASM","Minecraft Classic 0.0.11a","classic","game/classic-0.0.11a-wasm/index.html"],
+    ["Pre-Classic RD-161348 WASM","Minecraft Pre-Classic RD-161348","classic","game/pre-classic-rd-161348-wasm/index.html"],
+    ["Pre-Classic RD-160052 WASM","Minecraft Pre-Classic RD-160052","classic","game/pre-classic-rd-160052-wasm/index.html"],
+    ["Pre-Classic RD-132328 WASM","Minecraft Pre-Classic RD-132328","classic","game/pre-classic-rd-132328-wasm/index.html"],
+    ["Pre-Classic RD-132211 WASM","Minecraft Pre-Classic RD-132211","classic","game/pre-classic-rd-132211-wasm/index.html"],
+    ["Pre-Classic RD-131655 WASM","Minecraft Pre-Classic RD-131655","classic","game/pre-classic-rd-131655-wasm/index.html"],
+    ["Chromium Client (26.2)","Custom client · modern","client","game/Chromium%20Client/index.html"],
+    ["GX-Client (1.8.8)","Custom client · 1.8.8","client","game/GX-Client/index.html"],
+    ["Aero Client (1.12.2)","Custom client · 1.12.2","client","game/Aero%20Client/index.html"],
+    ["Myven Client (1.8.8)","Custom client · 1.8.8","client","game/Myven%20Client/index.html"],
+    ["Reflex Client (1.8.8)","Custom client · 1.8.8","client","game/Reflex%20Client/index.html"],
+    ["Tuff Client (1.12.2)","Custom client · 1.12.2","client","game/Tuff%20Client/index.html"],
+    ["Tuff Client Beta (1.12.2)","Custom client · 1.12.2 beta","client","game/Tuff%20Client%20Beta/index.html"],
+    ["EB Client (1.8.8)","Custom client · 1.8.8","client","game/EB%20Client/index.html"],
+    ["EB Client (1.14.4)","Custom client · 1.14.4","client","game/EB%20Client%201.14.4/index.html"],
+    ["EB Client (1.8.8 alt)","Custom client · 1.8.8","client","game/EB%20Client%201.8.8/index.html"],
+    ["Precision Client (1.8.8)","Custom client · 1.8.8","client","game/Precision%20Client/index.html"],
+    ["Huzzium Client (1.8.8)","Custom client · 1.8.8","client","game/Huzzium%20Client/index.html"],
+    ["Eclipse Client (1.8.8)","Custom client · 1.8.8","client","game/Eclipse%20Client/index.html"],
+    ["Pixel Client (1.12.2)","Custom client · 1.12.2","client","game/Pixel%20Client/index.html"],
+    ["EFI (1.12.2)","Custom client · 1.12.2","client","game/efi-1.12.2/index.html"],
+    ["EFI (1.8.8)","Custom client · 1.8.8","client","game/efi-1.8.8/index.html"],
+    ["Kozmo Client (1.12.2)","Custom client · 1.12.2","client","game/Kozmo%20Client/index.html"],
+    ["Astra Client (1.8.8)","Custom client · 1.8.8","client","game/Astra%20Client/index.html"],
+    ["Astra Client 2 (1.8.8)","Custom client · 1.8.8","client","game/Astra%20Client%202-1.8.8/index.html"],
+    ["Resent Client (1.8.8)","Custom client · 1.8.8","client","game/Resent%20Client/index.html"],
+    ["Eaglet (1.8.8)","Custom client · 1.8.8","client","game/Eaglet/index.html"],
+    ["Shadow Network (1.12.2)","Custom client · 1.12.2","client","game/Shadow%20Network/index.html"],
+    ["Larp Client (1.14.4)","Custom client · 1.14.4","client","game/Larp%20Client%201.14.4/index.html"],
+    ["Larp Client (1.12.2)","Custom client · 1.12.2","client","game/Larp%20Client%201.12.2/index.html"],
+    ["Eaglerforge (1.8.8)","Custom client · 1.8.8","client","game/Eaglerforge/index.html"],
+    ["The Broken Script (1.8.8)","Custom client · 1.8.8","client","game/The%20Broken%20Script%201.8.8/index.html"],
+    ["Forge 1.6.4","Custom client · Forge 1.6.4","client","game/Forge%201.6.4/index.html"],
+    ["Forge 1.0.0 WASM","Custom client · Forge 1.0.0","client","game/Forge%201.0.0/index.html"],
+    ["Modern Client WASM","Custom client · modern WASM","client","game/Modern%20Client/index.html"]
+  ];
+  function renderGXCatalog() {
+    const host = $("gxCatalog"), search = $("gxCatalogSearch"), filter = $("gxCatalogFilter");
+    if (!host || !search || !filter) return;
+    const q = search.value.trim().toLowerCase(), group = filter.value;
+    const items = GX_CATALOG.filter(([name,desc,type,path]) =>
+      (group === "all" || type === group) && (!q || (name+" "+desc).toLowerCase().includes(q))
+    );
+    host.replaceChildren();
+    for (const [name,desc,type,path] of items) {
+      const link = document.createElement("a");
+      link.className = "gx-catalog-card"; link.href = "https://gx-launcher.github.io/" + path;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      const badge = document.createElement("span"); badge.className = "gx-catalog-badge";
+      badge.textContent = type === "client" ? "Custom client" : type === "beta" ? "Beta" : type === "classic" ? "Classic era" : "Release";
+      const title = document.createElement("strong"); title.textContent = name;
+      const sub = document.createElement("small"); sub.textContent = desc + " · Opens in new tab ↗";
+      link.append(badge,title,sub); host.append(link);
+    }
+    $("gxCatalogCount").textContent = items.length + " / " + GX_CATALOG.length + " entries";
+    if (!items.length) host.innerHTML = '<p class="muted">No matching clients. Try another search.</p>';
+  }
+  $("gxCatalogSearch")?.addEventListener("input", renderGXCatalog);
+  $("gxCatalogFilter")?.addEventListener("change", renderGXCatalog);
+  renderGXCatalog();
+
+  /* ---------- Local server browser ---------- */
+  const SERVER_KEY = "abyss.servers.v1";
+  const FEATURED_SERVERS=[
+    {name:"ArchMC",address:"wss://arch.mc",platform:"Eaglercraft"},
+    {name:"TuffNET",address:"wss://tuff.ws",platform:"Eaglercraft"},
+    {name:"WebMC",address:"wss://play.webmc.fun",platform:"Eaglercraft"},
+    {name:"Pixel Craft",address:"wss://pcsmp.net",platform:"Eaglercraft"},
+    {name:"Heart SMP",address:"wss://play.heartsmp.net",platform:"Eaglercraft"},
+    {name:"Hypixel",address:"mc.hypixel.net",platform:"Java Edition"},
+    {name:"CubeCraft",address:"play.cubecraft.net",platform:"Java Edition"},
+    {name:"Wynncraft",address:"play.wynncraft.com",platform:"Java Edition"},
+    {name:"2b2t",address:"2b2t.org",platform:"Java Edition"},
+    {name:"1B2T",address:"mc.1b2t.xyz",platform:"Java Edition"},
+    {name:"1B2T",address:"wss://mc.1b2t.xyz",platform:"Eaglercraft"},
+    {name:"PikaNetwork",address:"play.pika-network.net",platform:"Java Edition"}
+  ];
+  function readServers(){try{const v=JSON.parse(localStorage.getItem(SERVER_KEY)||"[]");return Array.isArray(v)?v:[];}catch(_){return[];}}
+  function saveServers(rows){try{localStorage.setItem(SERVER_KEY,JSON.stringify(rows));}catch(_){toast("Could not save servers in this browser.");}}
+  function renderServers(){
+    const host=$("serverList"), rows=readServers(); host.replaceChildren();
+    $("serverCount").textContent=rows.length+" server"+(rows.length===1?"":"s");
+    const query=($("serverSearch")?.value||"").trim().toLowerCase(),filter=$("serverFilter")?.value||"all",sort=$("serverSort")?.value||"added";
+    let visible=rows.map((server,index)=>({server,index})).filter(({server})=>{
+      const matchesQuery=[server.name,server.address,server.platform].some(value=>String(value||"").toLowerCase().includes(query));
+      const matchesFilter=filter==="all"||(filter==="favorites"?!!server.favorite:server.platform===filter);
+      return matchesQuery&&matchesFilter;
+    });
+    if(sort==="name")visible.sort((a,b)=>a.server.name.localeCompare(b.server.name));
+    if(sort==="platform")visible.sort((a,b)=>a.server.platform.localeCompare(b.server.platform)||a.server.name.localeCompare(b.server.name));
+    if(sort==="added")visible.sort((a,b)=>(b.server.addedAt||0)-(a.server.addedAt||0));
+    if(!visible.length){host.innerHTML='<p class="muted">No servers match those filters.</p>';return;}
+    visible.forEach(({server,index})=>{
+      const row=document.createElement("div");row.className="server-entry";
+      const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");
+      name.textContent=server.name;meta.textContent=server.address+" · "+server.platform;info.append(name,meta);
+      const actions=document.createElement("div");actions.className="server-actions";
+      const favorite=document.createElement("button");favorite.className="btn ghost small";favorite.textContent=server.favorite?"★ Favorited":"☆ Favorite";favorite.setAttribute("aria-pressed",String(!!server.favorite));
+      favorite.onclick=()=>{const next=readServers();next[index]={...next[index],favorite:!next[index].favorite};saveServers(next);renderServers();};
+      const copy=document.createElement("button");copy.className="btn ghost small";copy.textContent="Copy address";
+      copy.onclick=async()=>{try{await navigator.clipboard.writeText(server.address);toast("Server address copied.");}catch(_){toast("Clipboard access was blocked by the browser.");}};
+      const remove=document.createElement("button");remove.className="btn danger small";remove.textContent="Remove";
+      remove.onclick=()=>{const next=readServers();next.splice(index,1);saveServers(next);renderServers();};
+      actions.append(favorite,copy,remove);row.append(info,actions);host.append(row);
+    });
+  }
+  ["serverSearch","serverFilter","serverSort"].forEach(id=>$(id)?.addEventListener(id==="serverSearch"?"input":"change",renderServers));
+  $("serverForm").addEventListener("submit",e=>{
+    e.preventDefault();const name=$("serverName").value.trim(),address=$("serverAddress").value.trim(),platform=$("serverPlatform").value;
+    if(!name||!address)return;
+    if(/[\s<>]/.test(address)){toast("Check the server address; spaces and angle brackets are not allowed.");return;}
+    const rows=readServers();rows.unshift({name,address,platform,addedAt:Date.now()});saveServers(rows.slice(0,100));
+    e.target.reset();renderServers();toast("Server saved on this device.");
+  });
+  function seedFeaturedServers(){const rows=readServers(),known=new Set(rows.map(x=>(x.address||"").toLowerCase()));let added=0;for(const item of FEATURED_SERVERS){if(!known.has(item.address.toLowerCase())){rows.push({...item,featured:true,addedAt:Date.now()});known.add(item.address.toLowerCase());added++;}}if(added)saveServers(rows.slice(0,100));}
+  seedFeaturedServers();renderServers();
+  $("serverExport").onclick=()=>{const payload={format:"abyss-server-list",version:1,servers:readServers()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="abyss-servers.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Server list exported.");};
+  $("serverImportBtn").onclick=()=>$("serverImportFile").click();
+  $("serverImportFile").onchange=async()=>{const file=$("serverImportFile").files?.[0];if(!file)return;if(file.size>512*1024){toast("Import file is too large.");return;}try{const data=JSON.parse(await file.text());if(data.format!=="abyss-server-list"||data.version!==1||!Array.isArray(data.servers))throw new Error("That is not a valid Abyss server backup.");const clean=data.servers.filter(x=>x&&typeof x.name==="string"&&typeof x.address==="string"&&typeof x.platform==="string"&&!/[\s<>]/.test(x.address)).slice(0,100);if(!clean.length)throw new Error("No valid server entries found.");const merged=[...clean,...readServers()].filter((x,i,arr)=>arr.findIndex(y=>y.address.toLowerCase()===x.address.toLowerCase())===i).slice(0,100);saveServers(merged);renderServers();toast("Imported "+clean.length+" server entries.");}catch(err){toast(err.message);}finally{$("serverImportFile").value="";}};
+
+  /* ---------- Modrinth ZIP-only search + project details ---------- */
+  const MODRINTH_API="https://api.modrinth.com/v2";
+  let modrinthRequest=0;
+  const modrinthDialog=$("modrinthProjectDialog"),modrinthDialogContent=$("modrinthDialogContent");
+  $("modrinthDialogClose").addEventListener("click",()=>modrinthDialog.close());
+  modrinthDialog.addEventListener("click",event=>{if(event.target===modrinthDialog)modrinthDialog.close();});
+  function modrinthNode(tag,className,textValue){
+    const node=document.createElement(tag);if(className)node.className=className;if(textValue!==undefined)node.textContent=textValue;return node;
+  }
+  function modrinthExternalLink(label,url){
+    if(!url)return null;const link=modrinthNode("a","linkbtn",label);link.href=url;link.target="_blank";link.rel="noopener noreferrer";return link;
+  }
+  let modrinthMarkdownParser;
+  async function renderModrinthDescription(container,source){
+    const markdown=source||"No project description provided.";
+    try{
+      if(!modrinthMarkdownParser)modrinthMarkdownParser=import("https://esm.sh/marked@15.0.7").then(module=>module.marked);
+      const marked=await modrinthMarkdownParser;
+      const parsed=new DOMParser().parseFromString(marked.parse(markdown,{gfm:true,breaks:true}),"text/html");
+      const allowed=new Set(["P","BR","HR","H1","H2","H3","H4","H5","H6","STRONG","B","EM","I","S","DEL","U","BLOCKQUOTE","UL","OL","LI","PRE","CODE","A","IMG","DIV","SPAN","CENTER","DETAILS","SUMMARY","TABLE","THEAD","TBODY","TR","TH","TD"]);
+      const safeUrl=value=>{try{const url=new URL(value,location.href);return ["https:","http:","mailto:"].includes(url.protocol)?url.href:null;}catch(_){return null;}};
+      function clean(node){
+        if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.nodeValue);
+        if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
+        const tag=node.tagName;
+        if(!allowed.has(tag)){const fragment=document.createDocumentFragment();[...node.childNodes].forEach(child=>fragment.append(clean(child)));return fragment;}
+        const out=document.createElement(tag.toLowerCase());
+        if(tag==="A"){const href=safeUrl(node.getAttribute("href"));if(href){out.href=href;out.target="_blank";out.rel="noopener noreferrer";}}
+        if(tag==="IMG"){const src=safeUrl(node.getAttribute("src"));if(!src)return document.createTextNode(node.getAttribute("alt")||"");out.src=src;out.alt=node.getAttribute("alt")||"";out.loading="lazy";out.referrerPolicy="no-referrer";if(node.hasAttribute("width")){const width=Number(node.getAttribute("width"));if(width>0&&width<=1200)out.style.width=width+"px";}if(node.hasAttribute("height")){const height=Number(node.getAttribute("height"));if(height>0&&height<=900)out.style.height=height+"px";}}
+        if(tag==="OL"&&node.getAttribute("start")){const start=Number(node.getAttribute("start"));if(Number.isInteger(start)&&start>0)out.start=start;}
+        [...node.childNodes].forEach(child=>out.append(clean(child)));
+        return out;
+      }
+      container.replaceChildren(...[...parsed.body.childNodes].map(clean));
+    }catch(error){container.textContent=markdown;}
+  }
+  async function openModrinthProject(project,versions){
+    modrinthDialogContent.replaceChildren(modrinthNode("p","muted","Loading project details…"));
+    if(!modrinthDialog.open)modrinthDialog.showModal();
+    try{
+      const response=await fetch(MODRINTH_API+"/project/"+encodeURIComponent(project.project_id),{mode:"cors"});
+      if(!response.ok)throw new Error("Project details unavailable (HTTP "+response.status+")");
+      const detail=await response.json(),body=modrinthDialogContent;body.replaceChildren();
+      const main=modrinthNode("div","modrinth-main-column"),side=modrinthNode("aside","modrinth-detail-sidebar");
+      const hero=modrinthNode("div","modrinth-detail-hero");
+      if(detail.icon_url||project.icon_url){const icon=modrinthNode("img");icon.src=detail.icon_url||project.icon_url;icon.alt="";icon.referrerPolicy="no-referrer";hero.append(icon);}
+      const titleBlock=modrinthNode("div");titleBlock.append(modrinthNode("h3","",detail.title||project.title),modrinthNode("p","",(detail.description||project.description||"")+(detail.team?" · by "+detail.team:"")));hero.append(titleBlock);main.append(hero);
+      const tabs=modrinthNode("nav","modrinth-detail-tabs");tabs.setAttribute("aria-label","Project sections");
+      const panel=modrinthNode("section","modrinth-tab-panel");panel.id="modrinthActiveTab";
+      const tabNames=["Description","Gallery","Versions"];
+      function renderTab(name){
+        tabs.querySelectorAll("button").forEach(button=>button.setAttribute("aria-selected",String(button.dataset.tab===name)));
+        panel.replaceChildren();
+        if(name==="Description"){
+          const description=modrinthNode("div","modrinth-rich-description");
+          panel.append(modrinthNode("h4","","About this project"),description);
+          renderModrinthDescription(description,detail.body||detail.description||project.description||"No project description provided.");
+        }else if(name==="Gallery"){
+          panel.append(modrinthNode("h4","","Gallery"));
+          if(!Array.isArray(detail.gallery)||!detail.gallery.length)panel.append(modrinthNode("p","muted","This project has no gallery images."));
+          else{const gallery=modrinthNode("div","modrinth-gallery");detail.gallery.forEach(item=>{if(!item.url)return;const figure=modrinthNode("figure");const img=modrinthNode("img");img.src=item.url;img.alt=item.title||"Project screenshot";img.loading="lazy";img.referrerPolicy="no-referrer";figure.append(img);if(item.title||item.description)figure.append(modrinthNode("figcaption","",item.title||item.description));gallery.append(figure);});panel.append(gallery);}
+        }else{
+          panel.append(modrinthNode("h4","","Available ZIP versions"));
+          if(!versions.length){panel.append(modrinthNode("p","muted","No ZIP downloads available."));return;}
+          const select=modrinthNode("select");select.setAttribute("aria-label","Choose project version");
+          versions.forEach((version,index)=>{const option=modrinthNode("option","",(version.name||version.version_number)+" · "+(version.game_versions||[]).join(", "));option.value=String(index);select.append(option);});
+          const fileSelect=modrinthNode("select");fileSelect.setAttribute("aria-label","Choose ZIP file");
+          const download=modrinthNode("a","btn","Download ZIP ↗");download.target="_blank";download.rel="noopener noreferrer";
+          function updateFiles(){const version=versions[Number(select.value)]||versions[0];fileSelect.replaceChildren();version.zipFiles.forEach((file,index)=>{const option=modrinthNode("option","",file.filename);option.value=String(index);fileSelect.append(option);});function updateDownload(){const file=version.zipFiles[Number(fileSelect.value)]||version.zipFiles[0];if(file){download.href=file.url;download.download=file.filename;}}fileSelect.onchange=updateDownload;updateDownload();}
+          select.addEventListener("change",updateFiles);updateFiles();panel.append(select,fileSelect,download);
+          panel.append(modrinthNode("p","muted","Only files with a .zip filename extension are listed here. JAR and MRPACK files are excluded."));
+        }
+      }
+      tabNames.forEach((name,index)=>{const button=modrinthNode("button","modrinth-detail-tab",name);button.type="button";button.dataset.tab=name;button.setAttribute("aria-controls",panel.id);button.setAttribute("aria-selected",String(index===0));button.addEventListener("click",()=>renderTab(name));tabs.append(button);});
+      main.append(tabs,panel);renderTab("Description");
+      const stat=(label,value)=>{const row=modrinthNode("div","modrinth-side-stat");row.append(modrinthNode("span","",label),modrinthNode("strong","",value));side.append(row);};
+      stat("Downloads",Number(detail.downloads||project.downloads||0).toLocaleString());stat("Followers",Number(detail.followers||project.follows||0).toLocaleString());stat("Project type",detail.project_type||project.project_type||"Project");stat("License",detail.license?.name||"Not specified");
+      const compat=modrinthNode("div","modrinth-compat-list");compat.append(modrinthNode("h4","","Compatibility"));
+      [["Minecraft versions",(detail.game_versions||[]).slice(0,14).join(", ")||"See versions"],["Loaders",(detail.loaders||[]).join(", ")||"Not specified"],["Client side",detail.client_side||"unknown"],["Server side",detail.server_side||"unknown"]].forEach(([label,value])=>{const row=modrinthNode("div","modrinth-compat-row");row.append(modrinthNode("span","",label),modrinthNode("strong","",value));compat.append(row);});side.append(compat);
+      const categories=[...(detail.categories||[]),...(detail.additional_categories||[])];if(categories.length){const tags=modrinthNode("div","modrinth-side-tags");categories.slice(0,14).forEach(tag=>tags.append(modrinthNode("span","modrinth-side-tag",tag)));side.append(tags);}
+      const actions=modrinthNode("div","modrinth-detail-actions");[["Open on Modrinth","https://modrinth.com/"+detail.project_type+"/"+detail.slug],["Source code",detail.source_url],["Wiki",detail.wiki_url],["Issues",detail.issues_url]].forEach(([label,url])=>{const link=modrinthExternalLink(label,url);if(link)actions.append(link);});side.append(actions);
+      body.append(main,side);
+    }catch(error){
+      modrinthDialogContent.replaceChildren(modrinthNode("p","muted","Could not load the full project details: "+(error.message||"Network error")+". You can still open the project on Modrinth."));
+      const link=modrinthExternalLink("View on Modrinth","https://modrinth.com/"+project.project_type+"/"+project.slug);if(link)modrinthDialogContent.append(link);
+    }
+  }
+  async function searchModrinth(){
+    const token=++modrinthRequest,query=$("modrinthSearch").value.trim(),type=$("modrinthType").value;
+    const host=$("modrinthResults");host.replaceChildren();$("modrinthStatus").textContent="Searching Modrinth…";$("modrinthCount").textContent="";
+    try{
+      const params=new URLSearchParams({limit:"20",index:"relevance"});if(query)params.set("query",query);if(type!=="all")params.set("facets",JSON.stringify([["project_type:"+type]]));
+      const response=await fetch(MODRINTH_API+"/search?"+params.toString(),{method:"GET",mode:"cors",cache:"no-store"});
+      if(!response.ok)throw new Error("Modrinth search returned HTTP "+response.status);
+      const data=await response.json();if(token!==modrinthRequest)return;
+      const projects=(data.hits||[]).slice(0,20);
+      const versionResults=await Promise.all(projects.map(async project=>{try{const vr=await fetch(MODRINTH_API+"/project/"+encodeURIComponent(project.project_id)+"/version",{mode:"cors"});if(!vr.ok)return null;const versions=await vr.json();const zipVersions=versions.map(version=>({...version,zipFiles:(version.files||[]).filter(file=>(file.filename||"").toLowerCase().endsWith(".zip"))})).filter(version=>version.zipFiles.length);return zipVersions.length?{project,versions:zipVersions}:null;}catch(_){return null;}}));
+      if(token!==modrinthRequest)return;const entries=versionResults.filter(Boolean);host.replaceChildren();
+      if(!entries.length)host.append(modrinthNode("p","muted","No ZIP files found for these projects. Try another search or project type."));
+      entries.forEach(({project,versions})=>{
+        const card=modrinthNode("article","gx-catalog-card modrinth-project-card");card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Open details for "+project.title);
+        if(project.icon_url){const image=modrinthNode("img","modrinth-project-icon");image.src=project.icon_url;image.alt="";image.loading="lazy";image.referrerPolicy="no-referrer";image.onerror=()=>image.remove();card.append(image);}else card.append(modrinthNode("div","modrinth-project-icon",""));
+        const copy=modrinthNode("div","modrinth-project-copy");copy.append(modrinthNode("strong","modrinth-project-title",project.title),modrinthNode("p","modrinth-description",project.description||"No description provided."));
+        const stats=modrinthNode("div","modrinth-project-stats");stats.append(modrinthNode("span","",(project.project_type||"Project").toUpperCase()),modrinthNode("span","","↓ "+Number(project.downloads||0).toLocaleString()),modrinthNode("span","","♥ "+Number(project.follows||0).toLocaleString()));
+        copy.append(stats);card.append(copy,modrinthNode("span","modrinth-project-arrow","›"));
+        card.addEventListener("click",()=>openModrinthProject(project,versions));card.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openModrinthProject(project,versions);}});
+        host.append(card);
+      });
+      $("modrinthStatus").textContent="Select a project to open its details and ZIP downloads."; $("modrinthCount").textContent=entries.length+" project"+(entries.length===1?"":"s");
+    }catch(error){
+      if(token!==modrinthRequest)return;const message=error&&error.message?error.message:"Unknown network error";$("modrinthStatus").textContent="Modrinth API request failed: "+message;
+      const note=modrinthNode("p","muted","The browser could not reach the Modrinth API. This can happen if the network, browser privacy settings, an extension, or the API is blocking the request.");
+      const fallback=modrinthNode("a","btn small","Open this search on Modrinth ↗");const route=type==="all"||type==="mod"?"mods":type==="modpack"?"modpacks":type==="resourcepack"?"resourcepacks":"shaders";fallback.href="https://modrinth.com/"+route+(query?"?q="+encodeURIComponent(query):"");fallback.target="_blank";fallback.rel="noopener noreferrer";host.replaceChildren(note,fallback);
+    }
+  }
+  $("modrinthSearchForm").addEventListener("submit",e=>{e.preventDefault();modrinthAutoStarted=true;searchModrinth();});
+  let modrinthDebounce;$("modrinthType").addEventListener("change",()=>{modrinthAutoStarted=true;searchModrinth();});
+  $("modrinthSearch").addEventListener("input",()=>{modrinthAutoStarted=true;clearTimeout(modrinthDebounce);modrinthDebounce=setTimeout(searchModrinth,450);});
+
+  /* ---------- Multi-client library ---------- */
+  async function renderClientLibrary() {
+    const host=$("clientList");if(!host)return;
+    try{
+      const items=await idb.getClients(),query=($("librarySearch")?.value||"").trim().toLowerCase(),sort=$("librarySort")?.value||"newest";
+      const total=items.reduce((sum,item)=>sum+(item.file?.size||0),0);
+      $("libraryStats").textContent=items.length+" saved client"+(items.length===1?"":"s")+" · "+(total/1048576).toFixed(1)+" MB stored · "+items.filter(item=>(item.name+" "+(item.version||"")).toLowerCase().includes(query)).length+" shown";
+      const filtered=items.filter(item=>(item.name+" "+(item.version||"")).toLowerCase().includes(query));
+      filtered.sort((a,b)=>sort==="oldest"?(a.addedAt||0)-(b.addedAt||0):sort==="name"?a.name.localeCompare(b.name):sort==="version"?String(a.version||"").localeCompare(String(b.version||"")):(b.addedAt||0)-(a.addedAt||0));
+      host.replaceChildren();
+      if(!items.length){host.textContent="No saved clients yet. Choose an HTML file on the Play page to add one.";return;}
+      if(!filtered.length){host.textContent="No clients match that search.";return;}
+      for(const item of filtered){
+        const row=document.createElement("div");row.className="social-item";
+        const info=document.createElement("div"),title=document.createElement("strong"),sub=document.createElement("small");
+        title.textContent=item.name;sub.textContent="Minecraft "+(item.version||"Unknown version")+" · "+((item.file?.size||0)/1048576).toFixed(1)+" MB";info.append(title,sub);
+        const actions=document.createElement("div");actions.className="btn-row";
+        const load=document.createElement("button");load.className="btn small";load.textContent="Load";
+        load.onclick=()=>{const file=new File([item.file],item.name,{type:"text/html"});location.hash="#home";setFile(file,{fromLibrary:true,clientId:item.id});toast("Loaded "+item.name);};
+        const copy=document.createElement("button");copy.className="btn ghost small";copy.textContent="Copy HTML";
+        copy.title="Copy this client's complete HTML source code";
+        copy.onclick=async()=>{
+          try{
+            const source=await item.file.text();
+            if(navigator.clipboard&&window.isSecureContext){
+              await navigator.clipboard.writeText(source);
+            }else{
+              const area=document.createElement("textarea");
+              area.value=source;area.setAttribute("readonly","");
+              area.style.position="fixed";area.style.opacity="0";document.body.append(area);
+              area.select();const copied=document.execCommand("copy");area.remove();
+              if(!copied)throw new Error("Clipboard access was blocked. Try using HTTPS and allowing clipboard access.");
+            }
+            toast("Copied "+item.name+" HTML source ("+source.length.toLocaleString()+" characters). Paste it into ChatGPT.");
+          }catch(error){toast(error.message||"Could not copy the HTML source.");}
+        };
+        const remove=document.createElement("button");remove.className="btn danger small";remove.textContent="Remove";
+        remove.onclick=async()=>{if(!confirm("Remove "+item.name+" from this browser's library?"))return;await idb.removeClient(item.id);renderClientLibrary();};
+        actions.append(load,copy,remove);row.append(info,actions);host.append(row);
+      }
+    }catch(_){host.textContent="This browser could not open the local client library.";}
+  }
+  $("librarySearch").addEventListener("input",renderClientLibrary);
+  $("librarySort").addEventListener("change",renderClientLibrary);
+  $("libraryAdd").onclick = () => { location.hash="#home"; setTimeout(() => el.input.click(), 100); };
+  
+  /* ---------- Supabase social features ---------- */
+  // Public browser-safe Supabase configuration for Abyss Social.
+  // Publishable keys are designed to be exposed in client-side applications.
+  const SUPABASE_URL = "https://pekfrmcilsqejglzfwmy.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SCDKvu8NIyDXe5zOGFHR-Q_Bgdi-Z55";
+  let sb = null, sbUser = null, activeChat = null, realtimeChannel = null, presenceTimer = null;
+  let voiceChannel=null,voicePc=null,voiceStream=null,voicePeer=null,voicePendingIce=[],voiceMuted=false,voiceCallId=null;
+  const voiceConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
+  const sbStatus = (message) => { const n=$("sbStatus"); if(n) n.textContent=message; };
+  async function connectSupabase(url,key) {
+    if (!/^https:\/\/[^/]+\.supabase\.co\/?$/.test(url) || !key) throw new Error("Enter a valid Supabase project URL and anon/public key.");
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    sb = createClient(url.replace(/\/$/, ""), key, { auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true} });
+    const {data,error}=await sb.auth.getSession(); if(error) throw error;
+    await loadCommunityServers();
+    if(data.session) await onSocialSession(data.session);
+    else { $("socialSetup").hidden=false; $("socialApp").hidden=true; sbStatus("Connected. Community servers are available; sign in to submit one or use friends and chat."); renderAuthControls(); }
+    return true;
+  }
+  function renderAuthControls() {
+    if ($("authControls")) return;
+    const form=document.createElement("form"); form.id="authControls"; form.className="social-form";
+    form.innerHTML='<label>Email<input id="authEmail" type="email" required autocomplete="email"></label><label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password"></label><label>Username for new accounts<input id="authNewUsername" maxlength="20" minlength="3" pattern="[A-Za-z0-9_]{3,20}" placeholder="AbyssPlayer" autocomplete="username"><small class="muted">3–20 letters, numbers or underscores. Do not use your real name.</small></label><div class="btn-row" style="justify-content:flex-start"><button class="btn small" type="submit">Sign in</button><button class="btn ghost small" type="button" id="authSignup">Create account</button><button class="btn ghost small" type="button" id="authReset">Forgot password?</button></div>';
+    $("socialSetup").append(form);
+    form.onsubmit=async e=>{e.preventDefault();try{const {data,error}=await sb.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;if(data.session)await onSocialSession(data.session);sbStatus("Signed in.");}catch(err){sbStatus(err.message);}};
+    $("authSignup").onclick=async()=>{try{
+      const username=$("authNewUsername").value.trim();
+      if(username&&!/^[A-Za-z0-9_]{3,20}$/.test(username))throw new Error("Username must be 3–20 letters, numbers or underscores.");
+      const {data,error}=await sb.auth.signUp({email:$("authEmail").value.trim(),password:$("authPassword").value,options:{data:username?{username}:{}}});
+      if(error)throw error;
+      if(data.session){if(username){const result=await sb.from("profiles").update({username}).eq("id",data.user.id);if(result.error)throw result.error;}await onSocialSession(data.session);sbStatus("Abyss account created.");}
+      else sbStatus("Account created. Check your email to confirm it, then sign in. You can set your username after signing in.");
+    }catch(err){sbStatus(err.message);}};
+    $("authReset").onclick=async()=>{try{const email=$("authEmail").value.trim();if(!email)throw new Error("Enter your email address first.");const {error}=await sb.auth.resetPasswordForEmail(email);if(error)throw error;sbStatus("If password recovery is enabled, a reset email has been sent.");}catch(err){sbStatus(err.message);}};
+  }
+  let communityChannel=null;
+  function renderCommunityServers(rows){
+    const host=$("communityServerList");if(!host)return;host.replaceChildren();
+    $("communityServerCount").textContent=rows.length+" shared server"+(rows.length===1?"":"s");
+    if(!rows.length){host.textContent="No community servers shared yet. Be the first to add one!";return;}
+    rows.forEach(item=>{
+      const row=document.createElement("div");row.className="server-entry";
+      const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");
+      name.textContent=item.name;meta.textContent=item.address+" · "+item.platform+(item.description?" · "+item.description:"");info.append(name,meta);
+      const actions=document.createElement("div");actions.className="server-actions";
+      const copy=document.createElement("button");copy.className="btn ghost small";copy.textContent="Copy address";copy.onclick=async()=>{try{await navigator.clipboard.writeText(item.address);toast("Server address copied.");}catch(_){toast("Clipboard access was blocked.");}};actions.append(copy);
+      if(sbUser&&item.owner_id===sbUser.id){const remove=document.createElement("button");remove.className="btn danger small";remove.textContent="Remove";remove.onclick=async()=>{if(!confirm("Remove this shared server for everyone?"))return;const {error}=await sb.from("community_servers").delete().eq("id",item.id);if(error)toast(error.message);else toast("Community server removed.");};actions.append(remove);}
+      row.append(info,actions);host.append(row);
+    });
+  }
+  async function loadCommunityServers(){
+    if(!sb)return;const {data,error}=await sb.from("community_servers").select("id,owner_id,name,address,platform,description,created_at").order("created_at",{ascending:false}).limit(200);
+    if(error){$("communityServerList").textContent="Could not load shared servers. Run the latest supabase-schema.sql in your Supabase SQL Editor. "+error.message;$("communityServerCount").textContent="Setup needed";return;}
+    renderCommunityServers(data||[]);
+    if(!communityChannel)communityChannel=sb.channel("abyss-community-servers").on("postgres_changes",{event:"*",schema:"public",table:"community_servers"},loadCommunityServers).subscribe();
+  }
+  $("communityServerForm").onsubmit=async e=>{
+    e.preventDefault();if(!sb)return toast("Connect Abyss to Supabase first.");if(!sbUser)return toast("Sign in to Abyss Social before sharing a server.");
+    const name=$("communityServerName").value.trim(),address=$("communityServerAddress").value.trim(),platform=$("communityServerPlatform").value,description=$("communityServerDescription").value.trim();
+    if(!name||!address||/[\s<>]/.test(address))return toast("Enter a valid server name and address without spaces.");
+    if(address.length>255||name.length>48||description.length>120)return toast("One of the fields is too long.");
+    const {error}=await sb.from("community_servers").insert({owner_id:sbUser.id,name,address,platform,description:description||null});
+    if(error){toast(error.message);return;}e.target.reset();toast("Server shared with all Abyss players!");await loadCommunityServers();
+  };
+  async function onSocialSession(session) {
+    sbUser=session.user;
+    await loadCommunityServers();
+    $("socialSetup").hidden=true; $("socialApp").hidden=false;
+    const {data:profile}=await sb.from("profiles").select("username").eq("id",sbUser.id).maybeSingle();
+    $("socialIdentity").textContent=profile?.username ? "@"+profile.username : "Abyss account";
+    $("accountUsername").value=profile?.username||"";
+    $("accountStatus").textContent="Signed in as "+(sbUser.email||"your Abyss account")+". Your email is not shown to other players.";
+    $("socialPresence").textContent="Online";
+    await loadSocialData();
+    if(realtimeChannel) sb.removeChannel(realtimeChannel);
+    if(voiceChannel)sb.removeChannel(voiceChannel);
+    voiceChannel=sb.channel("abyss-voice-"+sbUser.id)
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"voice_signals",filter:"to_id=eq."+sbUser.id},handleVoiceSignal)
+      .subscribe();
+    realtimeChannel=sb.channel("abyss-social-"+sbUser.id)
+      .on("postgres_changes",{event:"*",schema:"public",table:"friend_requests",filter:"receiver_id=eq."+sbUser.id},loadSocialData)
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},payload=>{if(activeChat && payload.new.conversation_id===activeChat) loadMessages();})
+      .subscribe();
+    clearInterval(presenceTimer);
+    presenceTimer=setInterval(()=>sb.from("profiles").update({last_seen_at:new Date().toISOString()}).eq("id",sbUser.id),60000);
+    await sb.from("profiles").update({last_seen_at:new Date().toISOString()}).eq("id",sbUser.id);
+  }
+  $("accountSave").onclick=async()=>{const username=$("accountUsername").value.trim();if(!/^[A-Za-z0-9_]{3,20}$/.test(username))return $("accountStatus").textContent="Use 3–20 letters, numbers or underscores.";const {error}=await sb.from("profiles").update({username}).eq("id",sbUser.id);if(error){$("accountStatus").textContent=error.message;return;} $("socialIdentity").textContent="@"+username;$("accountStatus").textContent="Username updated successfully.";};
+  $("accountPasswordSave").onclick=async()=>{const password=$("accountNewPassword").value;if(password.length<8)return $("accountStatus").textContent="New password must be at least 8 characters.";const {error}=await sb.auth.updateUser({password});if(error){$("accountStatus").textContent=error.message;return;} $("accountNewPassword").value="";$("accountStatus").textContent="Password updated.";};
+  async function loadSocialData() {
+    if(!sb||!sbUser)return;
+    const [{data:requests},{data:friends}] = await Promise.all([
+      sb.from("friend_requests").select("id,sender_id,profiles!friend_requests_sender_id_fkey(username)").eq("receiver_id",sbUser.id).eq("status","pending"),
+      sb.from("friendships").select("user_a,user_b")
+    ]);
+    const requestHost=$("friendRequests"); requestHost.replaceChildren();
+    (requests||[]).forEach(req=>{const row=document.createElement("div");row.className="social-item";const label=document.createElement("strong");label.textContent="@"+(req.profiles?.username||"player");const accept=document.createElement("button");accept.className="btn small";accept.textContent="Accept";accept.onclick=async()=>{const {error}=await sb.from("friend_requests").update({status:"accepted"}).eq("id",req.id);if(error)toast(error.message);else loadSocialData();};row.append(label,accept);requestHost.append(row);});
+    if(!requests?.length) requestHost.textContent="No pending requests.";
+    const ids=new Set();(friends||[]).forEach(f=>{if(f.user_a===sbUser.id)ids.add(f.user_b);if(f.user_b===sbUser.id)ids.add(f.user_a);});
+    const friendHost=$("friendList");friendHost.replaceChildren();
+    if(ids.size){const {data:profiles}=await sb.from("profiles").select("id,username,last_seen_at").in("id",[...ids]);(profiles||[]).forEach(p=>{const row=document.createElement("div");row.className="social-item";const name=document.createElement("strong");name.textContent="@"+p.username;const actions=document.createElement("div");actions.className="server-actions";const open=document.createElement("button");open.className="btn small";open.textContent="Message";open.onclick=()=>openDirectChat(p);const call=document.createElement("button");call.className="btn ghost small";call.textContent="Call";call.onclick=()=>startVoiceCall(p);actions.append(open,call);row.append(name,actions);friendHost.append(row);});}
+    else friendHost.textContent="No friends yet. Search for a username above.";
+  }
+  $("friendSearchBtn").onclick=async()=>{
+    const q=$("friendSearch").value.trim().replace(/^@/,"");if(q.length<3)return toast("Enter at least 3 username characters.");
+    const {data,error}=await sb.from("profiles").select("id,username").ilike("username",q).neq("id",sbUser.id).limit(10);
+    const host=$("friendResults");host.replaceChildren();if(error){host.textContent=error.message;return;}if(!data?.length){host.textContent="No matching player.";return;}
+    data.forEach(p=>{const row=document.createElement("div");row.className="social-item";const name=document.createElement("strong");name.textContent="@"+p.username;const add=document.createElement("button");add.className="btn small";add.textContent="Add friend";add.onclick=async()=>{const {error}=await sb.from("friend_requests").insert({sender_id:sbUser.id,receiver_id:p.id});toast(error?error.message:"Friend request sent.");};row.append(name,add);host.append(row);});
+  };
+  async function openDirectChat(profile) {
+    const {data:existing}=await sb.from("conversation_members").select("conversation_id,conversations!inner(id,is_group)").eq("user_id",sbUser.id);
+    let conversation=null;
+    for(const m of existing||[]){if(m.conversations&&!m.conversations.is_group){const {data:other}=await sb.from("conversation_members").select("user_id").eq("conversation_id",m.conversation_id).eq("user_id",profile.id).maybeSingle();if(other){conversation=m.conversation_id;break;}}}
+    if(!conversation){const {data:created,error}=await sb.from("conversations").insert({is_group:false,created_by:sbUser.id}).select("id").single();if(error)return toast(error.message);conversation=created.id;const {error:memberError}=await sb.from("conversation_members").insert([{conversation_id:conversation,user_id:sbUser.id},{conversation_id:conversation,user_id:profile.id}]);if(memberError)return toast(memberError.message);}
+    activeChat=conversation;$("chatTarget").textContent="Chat with @"+profile.username;$("chatInput").disabled=false;$("chatSend").disabled=false;await loadMessages();
+  }
+  async function loadMessages(){
+    if(!activeChat)return;const {data,error}=await sb.from("messages").select("id,sender_id,body,created_at").eq("conversation_id",activeChat).order("created_at").limit(100);
+    const host=$("chatMessages");host.replaceChildren();if(error){host.textContent=error.message;return;}
+    (data||[]).forEach(m=>{const bubble=document.createElement("div");bubble.className="chat-bubble"+(m.sender_id===sbUser.id?" mine":"");const body=document.createElement("div");body.textContent=m.body;const time=document.createElement("small");time.textContent=new Date(m.created_at).toLocaleString();bubble.append(body,time);host.append(bubble);});host.scrollTop=host.scrollHeight;
+  }
+  $("chatForm").onsubmit=async e=>{e.preventDefault();const body=$("chatInput").value.trim();if(!body||!activeChat)return;const {error}=await sb.from("messages").insert({conversation_id:activeChat,sender_id:sbUser.id,body});if(error)toast(error.message);else{$("chatInput").value="";await loadMessages();}};
+
+  async function sendVoiceSignal(toId,kind,payload){
+    const {error}=await sb.from("voice_signals").insert({from_id:sbUser.id,to_id:toId,kind,payload});
+    if(error)throw error;
+  }
+  async function ensureVoiceMedia(){
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error("Microphone access requires HTTPS and a supported browser.");
+    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+  }
+  async function makeVoicePeer(peerId){
+    const pc=new RTCPeerConnection(voiceConfig);voicePc=pc;voicePeer=peerId;
+    voiceStream=await ensureVoiceMedia();
+    voiceStream.getTracks().forEach(track=>pc.addTrack(track,voiceStream));
+    pc.ontrack=e=>{const audio=$("voiceRemoteAudio");audio.srcObject=e.streams[0];audio.play().catch(()=>{});};
+    pc.onicecandidate=e=>{if(e.candidate)sendVoiceSignal(peerId,"ice",e.candidate.toJSON()).catch(err=>toast("Voice signal error: "+err.message));};
+    pc.onconnectionstatechange=()=>{if(!voicePc||voicePc!==pc)return;const state=pc.connectionState;$("voiceStatus").textContent=state==="connected"?"Voice connected.":state==="connecting"?"Connecting voice…":state==="failed"?"Connection failed. Some networks require a TURN relay.":state==="disconnected"?"Voice disconnected.":state==="closed"?"Call ended.":"Voice: "+state; if(state==="failed")endVoiceCall(false);};
+    return pc;
+  }
+  async function startVoiceCall(profile){
+    if(!sbUser||!sb)return toast("Sign in to make a voice call.");
+    if(voicePc)return toast("End your current voice call first.");
+    try{
+      $("voiceStatus").textContent="Requesting microphone permission…";
+      const pc=await makeVoicePeer(profile.id);voiceCallId=profile.id;
+      const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+      await sendVoiceSignal(profile.id,"offer",{sdp:pc.localDescription.sdp,type:pc.localDescription.type});
+      $("voiceStatus").textContent="Calling @"+profile.username+"…";
+      $("voiceEnd").disabled=false;$("voiceMute").disabled=false;
+    }catch(err){endVoiceCall(false);$("voiceStatus").textContent=err.message||"Could not start voice call.";toast("Voice call could not start.");}
+  }
+  async function handleVoiceSignal(event){
+    const msg=event.new;if(!sbUser||!msg||msg.from_id===sbUser.id)return;
+    try{
+      if(msg.kind==="offer"){
+        if(voicePc){await sendVoiceSignal(msg.from_id,"busy",{});return;}
+        voicePeer=msg.from_id;voiceCallId=msg.from_id;voicePendingIce=[];
+        const {data:profile}=await sb.from("profiles").select("username").eq("id",msg.from_id).maybeSingle();
+        $("incomingVoiceLabel").textContent="Incoming voice call from @"+(profile?.username||"Abyss player");
+        $("incomingVoiceCall").hidden=false;$("voiceStatus").textContent="Incoming call. Accept to enable your microphone.";
+        window.pendingVoiceOffer=msg.payload;
+      }else if(msg.kind==="answer"&&voicePc&&msg.from_id===voicePeer){
+        await voicePc.setRemoteDescription(new RTCSessionDescription(msg.payload));
+        for(const candidate of voicePendingIce.splice(0))await voicePc.addIceCandidate(new RTCIceCandidate(candidate));
+      }else if(msg.kind==="ice"&&msg.from_id===voicePeer){
+        if(voicePc?.remoteDescription)await voicePc.addIceCandidate(new RTCIceCandidate(msg.payload));
+        else voicePendingIce.push(msg.payload);
+      }else if(msg.kind==="busy"&&msg.from_id===voicePeer){
+        $("voiceStatus").textContent="That friend is already in a call.";endVoiceCall(false);
+      }else if(msg.kind==="hangup"&&msg.from_id===voicePeer){
+        $("voiceStatus").textContent="The other player ended the call.";endVoiceCall(false);
+      }
+    }catch(err){$("voiceStatus").textContent="Voice setup error: "+err.message;endVoiceCall(false);}
+  }
+  $("voiceAccept").onclick=async()=>{
+    if(!voicePeer||!window.pendingVoiceOffer)return;
+    try{
+      $("incomingVoiceCall").hidden=true;const peer=voicePeer;const pc=await makeVoicePeer(peer);
+      await pc.setRemoteDescription(new RTCSessionDescription(window.pendingVoiceOffer));
+      for(const candidate of voicePendingIce.splice(0))await pc.addIceCandidate(new RTCIceCandidate(candidate));
+      const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+      await sendVoiceSignal(peer,"answer",{sdp:pc.localDescription.sdp,type:pc.localDescription.type});
+      window.pendingVoiceOffer=null;$("voiceStatus").textContent="Connecting voice…";
+      $("voiceEnd").disabled=false;$("voiceMute").disabled=false;
+    }catch(err){$("voiceStatus").textContent=err.message||"Could not accept call.";endVoiceCall(false);}
+  };
+  $("voiceDecline").onclick=async()=>{if(voicePeer)await sendVoiceSignal(voicePeer,"hangup",{}).catch(()=>{});window.pendingVoiceOffer=null;$("incomingVoiceCall").hidden=true;voicePeer=null;voiceCallId=null;$("voiceStatus").textContent="Call declined.";};
+  $("voiceMute").onclick=()=>{
+    if(!voiceStream)return;voiceMuted=!voiceMuted;voiceStream.getAudioTracks().forEach(t=>t.enabled=!voiceMuted);
+    $("voiceMute").textContent=voiceMuted?"Unmute mic":"Mute mic";$("voiceStatus").textContent=voiceMuted?"Microphone muted.":"Microphone unmuted.";
+  };
+  async function endVoiceCall(notify=true){
+    const peer=voicePeer;if(notify&&peer)await sendVoiceSignal(peer,"hangup",{}).catch(()=>{});
+    if(voicePc){voicePc.ontrack=null;voicePc.onicecandidate=null;voicePc.close();}
+    if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());
+    voicePc=null;voiceStream=null;voicePeer=null;voiceCallId=null;voicePendingIce=[];voiceMuted=false;window.pendingVoiceOffer=null;
+    $("voiceRemoteAudio").srcObject=null;$("incomingVoiceCall").hidden=true;$("voiceEnd").disabled=true;$("voiceMute").disabled=true;$("voiceMute").textContent="Mute mic";
+    if($("voiceStatus"))$("voiceStatus").textContent="Not in a call.";
+  }
+  $("voiceEnd").onclick=()=>endVoiceCall(true);
+
+    $("sbSignOut").onclick=async()=>{await endVoiceCall(false);if(sb)await sb.auth.signOut();sbUser=null;clearInterval(presenceTimer);if(voiceChannel){sb.removeChannel(voiceChannel);voiceChannel=null;}$("socialApp").hidden=true;$("socialSetup").hidden=false;sbStatus("Signed out.");renderAuthControls();await loadCommunityServers();};
+  async function initSocial(){
+    try {
+      await connectSupabase(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    } catch(err) {
+      $("socialSetup").hidden = false;
+      $("socialApp").hidden = true;
+      sbStatus("Abyss Social could not connect: " + err.message);
+    }
+  }
+
+
+  /* ---------- Profiles, recent launches and theme portability ---------- */
+  const PROFILE_KEY="abyss.profiles.v1", RECENT_KEY="abyss.recent.v1";
+  const readLocalList=(key)=>{try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch(_){return[];}};
+  const writeLocalList=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));}catch(_){toast("Browser storage is full or unavailable.");}};
+  function recordRecentPlay(){
+    const entry={id:state.clientId||"",name:state.file?.name||"Minecraft client",version:selectedVersion(),playedAt:Date.now()};
+    const rows=readLocalList(RECENT_KEY).filter(x=>!(x.name===entry.name&&x.version===entry.version));
+    rows.unshift(entry);writeLocalList(RECENT_KEY,rows.slice(0,12));renderRecent();
+  }
+  async function renderRecent(){
+    const host=$("recentList");if(!host)return;const rows=readLocalList(RECENT_KEY);host.replaceChildren();
+    if(!rows.length){host.textContent="No launches yet. Your next launch will appear here.";return;}
+    const clients=await idb.getClients().catch(()=>[]);
+    rows.forEach(item=>{const row=document.createElement("div");row.className="server-entry";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=item.name;const meta=document.createElement("small");meta.textContent="Minecraft "+item.version+" · "+new Date(item.playedAt).toLocaleString();info.append(name,meta);const actions=document.createElement("div");actions.className="server-actions";const launchBtn=document.createElement("button");launchBtn.className="btn small";launchBtn.textContent="Load";launchBtn.disabled=!clients.some(c=>c.id===item.id);launchBtn.onclick=()=>{const c=clients.find(x=>x.id===item.id);if(!c)return;location.hash="#home";setFile(new File([c.file],c.name,{type:"text/html"}),{fromLibrary:true,clientId:c.id});};actions.append(launchBtn);row.append(info,actions);host.append(row);});
+  }
+  $("clearRecent").onclick=()=>{writeLocalList(RECENT_KEY,[]);renderRecent();toast("Recently played history cleared.");};
+  function renderProfiles(){
+    const host=$("profileList");if(!host)return;const profiles=readLocalList(PROFILE_KEY);$("profileCount").textContent=profiles.length+" profile"+(profiles.length===1?"":"s");host.replaceChildren();
+    if(!profiles.length){host.textContent="No profiles saved yet.";return;}
+    profiles.forEach(profile=>{const row=document.createElement("div");row.className="server-entry";const info=document.createElement("div");const name=document.createElement("strong");name.textContent=profile.name;const meta=document.createElement("small");meta.textContent="Minecraft "+profile.version+" · "+profile.clientName;info.append(name,meta);const actions=document.createElement("div");actions.className="server-actions";const load=document.createElement("button");load.className="btn small";load.textContent="Load profile";load.onclick=async()=>{const clients=await idb.getClients().catch(()=>[]);const client=clients.find(c=>c.id===profile.clientId);if(!client)return toast("The client file for this profile is missing. Save it again from the Play page.");location.hash="#home";setFile(new File([client.file],client.name,{type:"text/html"}),{fromLibrary:true,clientId:client.id});toast("Profile loaded: "+profile.name);};const remove=document.createElement("button");remove.className="btn danger small";remove.textContent="Delete";remove.onclick=()=>{writeLocalList(PROFILE_KEY,profiles.filter(p=>p.id!==profile.id));renderProfiles();};actions.append(load,remove);row.append(info,actions);host.append(row);});
+  }
+  $("profileSave").onclick=async()=>{
+    if(!state.ok||!state.file)return toast("Choose a client on the Play page before saving a profile.");
+    const name=$("profileName").value.trim();if(!name)return toast("Enter a profile name first.");
+    let clientId=state.clientId;
+    if(!clientId){clientId=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));await idb.saveClient({id:clientId,name:state.file.name,version:selectedVersion(),file:state.file,addedAt:Date.now()});state.clientId=clientId;}
+    const profiles=readLocalList(PROFILE_KEY);profiles.unshift({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),name,clientId,clientName:state.file.name,version:selectedVersion(),createdAt:Date.now()});writeLocalList(PROFILE_KEY,profiles.slice(0,30));$("profileName").value="";renderProfiles();renderClientLibrary();toast("Profile saved.");
+  };
+  $("themeExport").onclick=()=>{
+    const payload={format:"abyss-theme",version:1,theme:settings.theme,accent:settings.accent,themeStyle:settings.themeStyle,themeBackground:settings.themeBackground||""};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="abyss-theme.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("Theme exported.");
+  };
+  $("themeImportBtn").onclick=()=>$("themeImportFile").click();
+  $("themeImportFile").onchange=async()=>{
+    const file=$("themeImportFile").files?.[0];if(!file)return;if(file.size>2*1024*1024){toast("Theme file is too large (2 MB maximum).");return;}
+    try{const data=JSON.parse(await file.text());if(data.format!=="abyss-theme"||data.version!==1)throw new Error("This is not a supported Abyss theme file.");
+      if(data.theme&&!["abyss","void","ocean","ghost","toxic","galaxy","custom"].includes(data.theme))throw new Error("Unknown theme preset.");
+      if(data.accent&&!/^#[0-9a-f]{6}$/i.test(data.accent))throw new Error("Invalid accent colour.");
+      if(data.themeBackground&&(!/^data:image\/(png|jpeg|webp);base64,/i.test(data.themeBackground)||data.themeBackground.length>1900000))throw new Error("The background image is invalid or too large.");
+      settings.theme=data.theme||"abyss";settings.accent=data.accent||"#e5192d";settings.themeStyle=["glass","solid","minimal"].includes(data.themeStyle)?data.themeStyle:"glass";settings.themeBackground=data.themeBackground||"";saveSettings();applySettings();toast("Theme imported.");
+    }catch(error){toast(error.message||"Could not import that theme.");}finally{$("themeImportFile").value="";}
+  };
+  /* ---------- Portable launcher backup ---------- */
+  $("backupExport").onclick=()=>{
+    const payload={format:"abyss-launcher-backup",version:1,createdAt:new Date().toISOString(),
+      settings:JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}"),
+      servers:readServers(),profiles:readLocalList(PROFILE_KEY),recent:readLocalList(RECENT_KEY)};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;
+    a.download="abyss-launcher-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $("backupStatus").textContent="Backup exported. Keep the JSON file somewhere safe.";
+  };
+  $("backupImportBtn").onclick=()=>$("backupImportFile").click();
+  $("backupImportFile").onchange=async()=>{
+    const file=$("backupImportFile").files?.[0];if(!file)return;
+    try{
+      if(file.size>8*1024*1024)throw new Error("Backup is too large (8 MB maximum).");
+      const data=JSON.parse(await file.text());
+      if(data.format!=="abyss-launcher-backup"||data.version!==1)throw new Error("This is not a supported Abyss launcher backup.");
+      if(!Array.isArray(data.servers)||!Array.isArray(data.profiles)||!Array.isArray(data.recent)||!data.settings||typeof data.settings!=="object")throw new Error("The backup is missing required data.");
+      if(data.servers.length>500||data.profiles.length>30||data.recent.length>12)throw new Error("The backup contains too many entries.");
+      const servers=data.servers.filter(x=>x&&typeof x.name==="string"&&typeof x.address==="string"&&typeof x.platform==="string").map(x=>({name:x.name.slice(0,48),address:x.address.slice(0,255),platform:x.platform,favorite:!!x.favorite,addedAt:Number(x.addedAt)||Date.now()}));
+      const profiles=data.profiles.filter(x=>x&&typeof x.id==="string"&&typeof x.name==="string"&&typeof x.clientId==="string").map(x=>({id:x.id.slice(0,100),name:x.name.slice(0,60),clientId:x.clientId,clientName:String(x.clientName||"Client").slice(0,255),version:String(x.version||"Unknown").slice(0,40),createdAt:Number(x.createdAt)||Date.now()}));
+      const recent=data.recent.filter(x=>x&&typeof x.name==="string").map(x=>({id:String(x.id||"").slice(0,100),name:x.name.slice(0,255),version:String(x.version||"Unknown").slice(0,40),playedAt:Number(x.playedAt)||Date.now()}));
+      const incoming=data.settings,restored={...DEFAULTS};
+      if(["tab","embed"].includes(incoming.mode))restored.mode=incoming.mode;
+      if(typeof incoming.full==="boolean")restored.full=incoming.full;
+      if(typeof incoming.remember==="boolean")restored.remember=incoming.remember;
+      if(typeof incoming.anim==="boolean")restored.anim=incoming.anim;
+      if(Number.isFinite(Number(incoming.glow)))restored.glow=Math.max(0,Math.min(100,Number(incoming.glow)));
+      if([0,20,45,90].includes(Number(incoming.timeout)))restored.timeout=Number(incoming.timeout);
+      if(["abyss","void","ocean","ghost","toxic","galaxy","custom"].includes(incoming.theme))restored.theme=incoming.theme;
+      if(typeof incoming.accent==="string"&&/^#[0-9a-f]{6}$/i.test(incoming.accent))restored.accent=incoming.accent;
+      if(["glass","solid","minimal"].includes(incoming.themeStyle))restored.themeStyle=incoming.themeStyle;
+      if(typeof incoming.themeBackground==="string"&&(!incoming.themeBackground||(/^data:image\/(png|jpeg|webp);base64,/i.test(incoming.themeBackground)&&incoming.themeBackground.length<=1900000)))restored.themeBackground=incoming.themeBackground;
+      if(!confirm("Restore this backup? Your current Abyss settings, saved servers, profiles and recent-launch list will be replaced."))return;
+      localStorage.setItem(SETTINGS_KEY,JSON.stringify(restored));
+      localStorage.setItem(SERVER_KEY,JSON.stringify(servers));
+      localStorage.setItem(PROFILE_KEY,JSON.stringify(profiles));
+      localStorage.setItem(RECENT_KEY,JSON.stringify(recent));
+      $("backupStatus").textContent="Backup restored. Reloading Abyss…";
+      setTimeout(()=>location.reload(),350);
+    }catch(error){$("backupStatus").textContent=error.message||"Could not import this backup.";}
+    finally{$("backupImportFile").value="";}
+  };
+
+
+  /* ---------- Init ---------- */
+  applySettings();
+  route();
+  renderClientLibrary();
+  renderRecent();
+  renderProfiles();
+  initSocial();
+  if (settings.remember) {
+    idb.get().then((f) => { if (f && f.name) setFile(f, { fromStore: true }); }).catch(() => {});
+  }
+})();
+
 </script>
 </body>
 </html>
