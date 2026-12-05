@@ -1153,7 +1153,7 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
 
   $("launchBuiltIn").addEventListener("click", launchBundledRuntime);\n  el.play.addEventListener("click", launch);
   el.loadCancel.addEventListener("click", exitStage);
-  el.errRetry.addEventListener("click", () => { el.errBox.hidden = true; launch(); });
+  el.errRetry.addEventListener("click", () => { el.errBox.hidden = true; state.bundledRuntime ? launchBundledRuntime() : launch(); });
   el.errClose.addEventListener("click", () => { el.errBox.hidden = true; exitStage(); });
   el.stExit.addEventListener("click", exitStage);
   el.stReload.addEventListener("click", () => state.bundledRuntime ? launchBundledRuntime() : launchEmbedded());
