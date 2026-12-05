@@ -67,6 +67,12 @@ drop policy if exists "Admins can view player moderation" on public.abyss_player
 create policy "Admins can view player moderation" on public.abyss_player_moderation
 for select to authenticated using ((select public.abyss_is_admin()));
 
+-- Let each signed-in player read only their own restriction status.
+-- Required so banned accounts can see the appeal-only screen.
+drop policy if exists "Players can view their own moderation status" on public.abyss_player_moderation;
+create policy "Players can view their own moderation status" on public.abyss_player_moderation
+for select to authenticated using (target_user_id = (select auth.uid()));
+
 create table if not exists public.abyss_moderation_log (
   id bigint generated always as identity primary key,
   target_user_id uuid references auth.users(id) on delete set null,
