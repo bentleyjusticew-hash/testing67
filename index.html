@@ -457,6 +457,7 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
     <a href="#servers" data-link="servers" data-icon="◎" title="Server Browser">Server Browser</a>
     <a href="#modrinth" data-link="modrinth" data-icon="◇" title="Modrinth ZIPs">Modrinth ZIPs</a>
     <a href="#social" data-link="social" data-icon="♧" title="Friends & Chat">Friends & Chat</a>
+    <a href="#admin" data-link="admin" data-icon="♛" title="Admin Panel" id="adminNav" hidden>Admin</a>
     <a href="#settings" data-link="settings" data-icon="⚙" title="Settings">Settings</a>
     <a href="#about" data-link="about" data-icon="ⓘ" title="About">About</a>
     <a href="#help" data-link="help" data-icon="?" title="Help">Help</a>
@@ -672,6 +673,22 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
       </div>
     </div>
     <div class="notice"><strong>Privacy:</strong> use a username that does not reveal personal information, and only message people you know. Blocking, reporting and moderation tools are not wired up yet. Use only the publishable/anon key—never a secret or service-role key.</div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section class="page" data-page="admin" hidden>
+    <h2 class="page-title">Admin Control Center</h2>
+    <p class="muted">Restricted tools for trusted Abyss administrators.</p>
+    <div class="panel">
+      <div class="social-head"><div><div class="s-title">Abyss administration</div><div class="muted" id="adminIdentity">Verifying permissions…</div></div><span class="gx-catalog-count">ADMIN</span></div>
+      <div class="feature-grid" style="margin-top:16px">
+        <article class="feature-card"><div><strong id="adminPlayerCount">—</strong><span>Registered players</span></div></article>
+        <article class="feature-card"><div><strong id="adminServerCount">—</strong><span>Community servers</span></div></article>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px"><div class="server-list-head"><h3 style="margin:0;font:600 1.2rem var(--display)">Player directory</h3><button class="btn ghost small" id="adminRefresh" type="button">Refresh</button></div><div id="adminPlayers" class="social-list" style="margin-top:14px"><p class="muted">Loading…</p></div></div>
+    <div class="panel" style="margin-top:16px"><h3 style="margin:0;font:600 1.2rem var(--display)">Community server moderation</h3><div id="adminServers" class="social-list" style="margin-top:14px"><p class="muted">Loading…</p></div></div>
+    <p class="muted" id="adminStatus" role="status" style="margin-top:12px">Admin actions are checked by Supabase Row Level Security, not just by this interface.</p>
   </section>
 
   <!-- SETTINGS -->
@@ -1784,11 +1801,50 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
     const {error}=await sb.from("community_servers").insert({owner_id:sbUser.id,name,address,platform,description:description||null});
     if(error){toast(error.message);return;}e.target.reset();toast("Server shared with all Abyss players!");await loadCommunityServers();
   };
+
+  async function loadAdminPanel(){
+    if(!sb||!sbUser)return;
+    const {data:allowed,error:roleError}=await sb.rpc("abyss_is_admin");
+    if(roleError||allowed!==true){$("adminNav").hidden=true;if(location.hash==="#admin")location.hash="#social";return;}
+    $("adminNav").hidden=false;
+    $("adminIdentity").textContent="Verified administrator · @"+($("socialIdentity").textContent.replace(/^@/,""));
+    $("adminStatus").textContent="Loading live account and server data…";
+    const [{data:players,error:playersError},{data:servers,error:serversError}]=await Promise.all([
+      sb.from("profiles").select("id,username,created_at,last_seen_at").order("created_at",{ascending:false}).limit(500),
+      sb.from("community_servers").select("id,name,address,platform,owner_id,created_at").order("created_at",{ascending:false}).limit(200)
+    ]);
+    if(playersError||serversError){$("adminStatus").textContent=(playersError||serversError).message;return;}
+    $("adminPlayerCount").textContent=String((players||[]).length);
+    $("adminServerCount").textContent=String((servers||[]).length);
+    const playerHost=$("adminPlayers");playerHost.replaceChildren();
+    (players||[]).forEach(p=>{
+      const row=document.createElement("div");row.className="social-item";
+      const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small");
+      name.textContent="@"+p.username;meta.textContent="Joined "+new Date(p.created_at).toLocaleDateString()+" · "+(p.last_seen_at?"Last seen "+new Date(p.last_seen_at).toLocaleString():"No recent activity");info.append(name,meta);row.append(info);playerHost.append(row);
+    });
+    if(!players?.length)playerHost.textContent="No player accounts found.";
+    const serverHost=$("adminServers");serverHost.replaceChildren();
+    (servers||[]).forEach(server=>{
+      const row=document.createElement("div");row.className="social-item";
+      const info=document.createElement("div"),name=document.createElement("strong"),meta=document.createElement("small"),remove=document.createElement("button");
+      name.textContent=server.name;meta.textContent=server.address+" · "+server.platform;info.append(name,meta);
+      remove.className="btn danger small";remove.type="button";remove.textContent="Remove listing";
+      remove.onclick=async()=>{if(!confirm("Remove the community listing for "+server.name+"?"))return;remove.disabled=true;const {error}=await sb.from("community_servers").delete().eq("id",server.id);if(error){$("adminStatus").textContent=error.message;remove.disabled=false;return;}toast("Community listing removed.");await loadAdminPanel();};
+      row.append(info,remove);serverHost.append(row);
+    });
+    if(!servers?.length)serverHost.textContent="No community server listings.";
+    $("adminStatus").textContent="Admin data refreshed. Changes are enforced by database permissions.";
+  }
+  $("adminRefresh").onclick=()=>loadAdminPanel();
+
   async function onSocialSession(session) {
     sbUser=session.user;
     await loadCommunityServers();
     $("socialSetup").hidden=true; $("socialApp").hidden=false;
     const {data:profile}=await sb.from("profiles").select("username").eq("id",sbUser.id).maybeSingle();
+    const {data:isAdmin}=await sb.rpc("abyss_is_admin");
+    $("adminNav").hidden = isAdmin !== true;
+    if(isAdmin === true) await loadAdminPanel();
     $("socialIdentity").textContent=profile?.username ? "@"+profile.username : "Abyss account";
     $("accountUsername").value=profile?.username||"";
     $("accountStatus").textContent="Signed in as "+(sbUser.email||"your Abyss account")+". Your email is not shown to other players.";
