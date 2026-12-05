@@ -962,6 +962,7 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
   function route() {
     let id = (location.hash || "#home").slice(1);
     if (!pages.some((p) => p.dataset.page === id)) id = "home";
+    if (id === "admin" && $("adminNav").hidden) id = "social";
     pages.forEach((p) => (p.hidden = p.dataset.page !== id));
     links.forEach((a) => { a.classList.toggle("active", a.dataset.link === id); a.toggleAttribute("aria-current", a.dataset.link === id); });
     closeMenu();
