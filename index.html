@@ -427,6 +427,10 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
 .built-in-launcher .hero-kicker{margin:0}
 #builtInStatus{margin-bottom:0}
 @media(max-width:720px){.built-in-launcher .row{align-items:flex-start!important;flex-direction:column}}
+
+/* Abyss in-game mod menu */
+.mod-menu{position:absolute;z-index:30;top:14px;right:14px;width:min(290px,calc(100% - 28px));padding:16px;border:1px solid color-mix(in srgb,var(--accent) 65%,#fff 8%);border-radius:14px;background:rgba(9,9,14,.96);box-shadow:0 18px 55px #000b;backdrop-filter:blur(18px);color:var(--text);font:14px Inter, sans-serif}
+.mod-menu[hidden]{display:none}.mod-menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mod-menu-head strong{font:700 18px 'Chakra Petch',sans-serif;letter-spacing:.08em}.mod-menu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.mod-menu-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.mod-toggle{accent-color:var(--accent);width:18px;height:18px}.mod-menu-hint{margin:10px 0 0;color:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
@@ -816,11 +820,18 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
     <button class="btn ghost small" id="stExit">Exit</button>
     <span class="stage-title" id="stTitle">Eaglercraft 26.2</span>
     <div class="stage-actions">
+      <button class="btn ghost small" id="stMods" type="button">Mods</button>
       <button class="btn ghost small" id="stReload">Reload</button>
       <button class="btn ghost small" id="stFull">Fullscreen</button>
     </div>
   </div>
   <div class="stage-frame" id="stageFrame"></div>
+  <aside class="mod-menu" id="modMenu" hidden aria-label="Abyss mods">
+    <div class="mod-menu-head"><strong>ABYSS MODS</strong><button class="btn ghost small" id="modMenuClose" type="button">Close</button></div>
+    <label class="mod-menu-row"><span>Fullbright<small>Brightens the game view</small></span><input class="mod-toggle" id="modFullbright" type="checkbox"></label>
+    <label class="mod-menu-row"><span>Night Vision<small>Bright, enhanced colour view</small></span><input class="mod-toggle" id="modNightVision" type="checkbox"></label>
+    <p class="mod-menu-hint">Right Shift opens or closes this menu. Visual effects are applied by Abyss Client.</p>
+  </aside>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -1055,6 +1066,34 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
+  const modMenu = $("modMenu");
+  const modFullbright = $("modFullbright");
+  const modNightVision = $("modNightVision");
+  function setModMenu(open) { modMenu.hidden = typeof open === "boolean" ? !open : !modMenu.hidden; }
+  function applyVisualMods() {
+    if (!state.iframe) return;
+    const brightness = modFullbright.checked ? 1.9 : modNightVision.checked ? 1.45 : 1;
+    const contrast = modNightVision.checked ? 1.12 : 1;
+    const saturation = modNightVision.checked ? 1.35 : 1;
+    state.iframe.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${saturation})`;
+  }
+  function bindModHotkey(frame) {
+    try {
+      frame.contentWindow.addEventListener("keydown", (event) => {
+        if (event.code === "ShiftRight" || (event.key === "Shift" && event.location === 2)) {
+          event.preventDefault(); event.stopPropagation(); setModMenu();
+        }
+      }, true);
+    } catch (_) {}
+  }
+  $("stMods").addEventListener("click", () => setModMenu());
+  $("modMenuClose").addEventListener("click", () => setModMenu(false));
+  modFullbright.addEventListener("change", () => { if (modFullbright.checked) modNightVision.checked = false; applyVisualMods(); });
+  modNightVision.addEventListener("change", () => { if (modNightVision.checked) modFullbright.checked = false; applyVisualMods(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.code === "ShiftRight" && !el.stage.hidden) { event.preventDefault(); setModMenu(); }
+  }, true);
+
   function launchBundledRuntime() {
     teardownFrame();
     state.bundledRuntime = true;
@@ -1072,6 +1111,7 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
       clearTimeout(state.timer);
       el.loading.hidden = true;
       try { f.contentWindow.focus(); } catch (_) {}
+      bindModHotkey(f); applyVisualMods();
       setStatus("ready", "Minecraft 26.3 runtime page loaded.");
       if (settings.full) goFullscreen();
     };
