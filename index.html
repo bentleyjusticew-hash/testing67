@@ -422,7 +422,12 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
 /* Account form polish */
 #accountUsername,#accountNewPassword{width:100%;min-height:42px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#09090e;color:var(--text);font:inherit}
 #authControls small{display:block;margin-top:5px}
-\n.built-in-launcher{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 45px color-mix(in srgb,var(--accent) 13%,transparent),0 20px 50px rgba(0,0,0,.45)}\n.built-in-launcher .hero-kicker{margin:0}\n#builtInStatus{margin-bottom:0}\n@media(max-width:720px){.built-in-launcher .row{align-items:flex-start!important;flex-direction:column}}\n</style>
+
+.built-in-launcher{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 45px color-mix(in srgb,var(--accent) 13%,transparent),0 20px 50px rgba(0,0,0,.45)}
+.built-in-launcher .hero-kicker{margin:0}
+#builtInStatus{margin-bottom:0}
+@media(max-width:720px){.built-in-launcher .row{align-items:flex-start!important;flex-direction:column}}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -1151,7 +1156,8 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
     Promise.resolve(req.call(t)).catch(() => toast("Fullscreen was blocked by the browser."));
   }
 
-  $("launchBuiltIn").addEventListener("click", launchBundledRuntime);\n  el.play.addEventListener("click", launch);
+  $("launchBuiltIn").addEventListener("click", launchBundledRuntime);
+  el.play.addEventListener("click", launch);
   el.loadCancel.addEventListener("click", exitStage);
   el.errRetry.addEventListener("click", () => { el.errBox.hidden = true; state.bundledRuntime ? launchBundledRuntime() : launch(); });
   el.errClose.addEventListener("click", () => { el.errBox.hidden = true; exitStage(); });
