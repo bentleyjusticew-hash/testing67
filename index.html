@@ -1856,7 +1856,7 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
         label.append(input);form.append(label,submit,result);form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;result.textContent="Submitting…";const {error}=await sb.rpc("abyss_submit_ban_appeal",{appeal_text:input.value.trim()});submit.disabled=false;result.textContent=error?error.message:"Appeal submitted. Your account remains restricted while an administrator reviews it.";if(!error){input.disabled=true;submit.disabled=true;}};
         $("socialSetup").append(heading,help,form);
         const {data:prior}=await sb.from("abyss_ban_appeals").select("status,created_at,admin_note").eq("user_id",sbUser.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
-        if(prior){input.disabled=true;submit.disabled=true;result.textContent="Appeal status: "+prior.status+(prior.admin_note?" — "+prior.admin_note:"");}
+        if(prior){if(prior.status==="pending"){input.disabled=true;submit.disabled=true;result.textContent="Your appeal is pending review.";}else{result.textContent="Previous appeal: "+prior.status+(prior.admin_note?" — "+prior.admin_note:"")+". You may submit a new appeal below.";}}
       } else {const info=document.createElement("p");info.className="muted";info.textContent="Access will return when the timeout expires. Ban appeals are only available for permanent bans.";$("socialSetup").append(info);}
       return;
     }
