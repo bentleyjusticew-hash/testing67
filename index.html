@@ -432,6 +432,93 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
 .mod-menu{position:absolute;z-index:30;top:14px;right:14px;width:min(290px,calc(100% - 28px));padding:16px;border:1px solid color-mix(in srgb,var(--accent) 65%,#fff 8%);border-radius:14px;background:rgba(9,9,14,.96);box-shadow:0 18px 55px #000b;backdrop-filter:blur(18px);color:var(--text);font:14px Inter, sans-serif}
 .mod-menu[hidden]{display:none}.mod-menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mod-menu-head strong{font:700 18px 'Chakra Petch',sans-serif;letter-spacing:.08em}.mod-menu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.mod-menu-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.mod-toggle{accent-color:var(--accent);width:18px;height:18px}.mod-menu-hint{margin:10px 0 0;color:var(--muted);font-size:11px}
 </style>
+
+<style id="abyss-client-visual-pass">
+/* ABYSS-CLIENT-VISUAL-PASS-2026 — visual-only polish; runtime and app logic untouched */
+:root{
+ --bg:#050508;--panel:#101016;--panel-2:#17171f;--line:rgba(255,255,255,.085);
+ --red:#e51b35;--red-hi:#ff5367;--red-deep:#790d20;--radius:18px;
+ --surface:rgba(18,18,26,.78);--surface-strong:rgba(22,22,31,.94);
+}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(229,27,53,.19),transparent 48%),#050508;letter-spacing:.005em}
+#bg{opacity:.56}
+.vignette{background:radial-gradient(ellipse at 50% 0%,rgba(229,25,45,.16),transparent 55%),linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.48))}
+.topbar{min-height:76px;padding:12px clamp(16px,3.5vw,42px);background:rgba(7,7,11,.82);border-bottom:1px solid rgba(255,255,255,.075);box-shadow:0 12px 38px #0005}
+.brand-toggle{border:1px solid transparent;border-radius:15px;padding:7px 12px;transition:.2s}
+.brand-toggle:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09)}
+.logo{filter:drop-shadow(0 0 14px rgba(229,25,45,.55))}
+.nav{gap:5px}
+.nav a{padding:9px 13px;border:1px solid transparent;border-radius:12px;font-size:.9rem;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.nav a:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.08);transform:translateY(-1px)}
+.nav a.active{background:linear-gradient(135deg,rgba(229,25,53,.24),rgba(255,255,255,.035));border-color:rgba(255,83,103,.28);box-shadow:inset 0 1px 0 #ffffff12,0 7px 22px #0004;color:#fff}
+main{max-width:1120px;padding-top:clamp(26px,5vw,62px);padding-bottom:58px}
+.page{animation:abyssPageIn .28s ease both}
+@keyframes abyssPageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.hero{margin-bottom:38px}
+.hero-mark{width:108px;height:108px;filter:drop-shadow(0 0 18px rgba(229,25,45,.62))}
+.hero h1{font-size:clamp(3rem,8vw,5.2rem);letter-spacing:.025em;text-shadow:0 8px 50px rgba(229,25,45,.24)}
+.lead{max-width:640px;font-size:1.04rem;line-height:1.75}
+.hero-kicker{padding:7px 13px;background:linear-gradient(100deg,rgba(229,25,45,.15),rgba(255,255,255,.025));border-color:rgba(255,83,103,.24);box-shadow:inset 0 1px 0 #ffffff0b;letter-spacing:.18em}
+.panel,.card,.feature-card,.server-card,.client-card,.profile-card,.social-card,.mod-card{
+ border-color:rgba(255,255,255,.085);border-radius:18px;
+ background:linear-gradient(145deg,rgba(25,25,35,.92),rgba(10,10,15,.94));
+ box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.panel{padding:clamp(19px,3.6vw,32px);box-shadow:0 22px 65px rgba(0,0,0,.32),0 0 34px rgba(229,25,45,.055),inset 0 1px 0 #ffffff08}
+.page-title{font-size:clamp(1.8rem,4vw,2.35rem);letter-spacing:.025em;margin-bottom:22px}
+h2,h3{letter-spacing:.015em}
+.feature-grid{gap:14px}
+.feature-card{padding:19px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feature-card:hover{transform:translateY(-3px);border-color:rgba(255,83,103,.3);box-shadow:0 16px 35px #0005}
+.feature-icon{width:38px;height:38px;border:1px solid rgba(255,83,103,.2);background:linear-gradient(145deg,rgba(229,25,45,.2),rgba(229,25,45,.055));font-size:1.08rem}
+.file-box{background:rgba(5,5,9,.55);border-color:rgba(255,255,255,.16);border-radius:14px;min-height:72px}
+.file-box:hover,.file-box.drag{border-color:var(--red-hi);background:rgba(229,25,45,.07);box-shadow:0 0 28px rgba(229,25,45,.09)}
+.file-icon{width:46px;height:46px;border:1px solid rgba(255,83,103,.16);background:rgba(229,25,45,.12)}
+.status{border-color:rgba(255,255,255,.09);border-radius:13px;background:rgba(5,5,9,.58);padding:14px 16px}
+.play{min-height:100px;border-radius:16px;background:linear-gradient(115deg,#ff5367 0%,#e51b35 46%,#8f1026 100%);box-shadow:0 12px 36px rgba(229,25,45,.24),inset 0 1px 0 #ffffff55;overflow:hidden}
+.play:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.16) 48%,transparent 72%);transform:translateX(-110%);transition:transform .65s}
+.play:hover:not(:disabled):before{transform:translateX(110%)}
+.play:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 18px 46px rgba(229,25,45,.34),inset 0 1px 0 #ffffff66}
+.play-label{font-size:clamp(1.8rem,4vw,2.35rem);letter-spacing:.16em}
+.btn{border-radius:12px;min-height:46px;padding:12px 19px;transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn.ghost{background:linear-gradient(145deg,#20202a,#14141b);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 #ffffff0a}
+.btn.danger{border:1px solid rgba(255,83,103,.2)}
+input:not([type=checkbox]):not([type=range]):not([type=file]),textarea,select{
+ border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(5,5,10,.72);color:var(--text);
+ transition:border-color .18s,box-shadow .18s,background .18s
+}
+input:not([type=checkbox]):not([type=range]):not([type=file]):focus,textarea:focus,select:focus{border-color:rgba(255,83,103,.65);box-shadow:0 0 0 3px rgba(229,25,45,.12);outline:0;background:#09090f}
+.setting{padding:18px 0;border-color:rgba(255,255,255,.075)}
+.s-title{font-size:.98rem}
+.s-desc{line-height:1.55}
+.footer{border-top:1px solid rgba(255,255,255,.055);background:rgba(0,0,0,.12)}
+/* Keep the in-game overlay crisp and visually related to the shell. */
+.mod-menu{border-radius:17px;background:rgba(9,9,15,.97);border-color:rgba(255,83,103,.38);box-shadow:0 22px 70px #000c,0 0 30px rgba(229,25,45,.1)}
+.mod-menu-row{padding:12px 0;border-color:rgba(255,255,255,.08)}
+/* Scrollbars and motion */
+*{scrollbar-color:#56202a #09090d;scrollbar-width:thin}
+::selection{background:rgba(229,25,45,.35);color:#fff}
+@media(max-width:900px){
+ .topbar{min-height:68px}
+ .nav{gap:3px}
+ .nav a{padding:8px 10px;font-size:.84rem}
+}
+@media(max-width:720px){
+ main{padding-top:26px}
+ .topbar{padding:10px 14px}
+ .nav{padding:12px;background:rgba(8,8,12,.97);border:1px solid rgba(255,255,255,.09);border-radius:0 0 16px 16px;box-shadow:0 18px 38px #0009}
+ .nav a{padding:11px 13px}
+ .hero{margin-bottom:28px}
+ .hero-mark{width:88px;height:88px}
+ .panel{border-radius:16px}
+ .feature-grid{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .page,.hero-mark,.play,.btn,.feature-card{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
