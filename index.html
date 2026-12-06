@@ -431,6 +431,12 @@ body.theme-minimal .nav a.active{box-shadow:inset 3px 0 var(--accent);border-rad
 /* Abyss in-game mod menu */
 .mod-menu{position:absolute;z-index:30;top:14px;right:14px;width:min(290px,calc(100% - 28px));padding:16px;border:1px solid color-mix(in srgb,var(--accent) 65%,#fff 8%);border-radius:14px;background:rgba(9,9,14,.96);box-shadow:0 18px 55px #000b;backdrop-filter:blur(18px);color:var(--text);font:14px Inter, sans-serif}
 .mod-menu[hidden]{display:none}.mod-menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.mod-menu-head strong{font:700 18px 'Chakra Petch',sans-serif;letter-spacing:.08em}.mod-menu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.mod-menu-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.mod-toggle{accent-color:var(--accent);width:18px;height:18px}.mod-menu-hint{margin:10px 0 0;color:var(--muted);font-size:11px}
+.mod-import-area{display:grid;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+.mod-import-area>strong{font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.1em;color:var(--red-hi)}
+.mod-package-list{display:grid;gap:7px;max-height:190px;overflow:auto}
+.mod-package{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#111116}
+.mod-package-copy{min-width:0}.mod-package-copy b{display:block;font-size:12px;overflow-wrap:anywhere}.mod-package-copy small{display:block;color:var(--muted);font-size:10px}
+.mod-package .btn{flex:none}
 </style>
 
 <style id="abyss-client-visual-pass">
@@ -934,7 +940,13 @@ input:not([type=checkbox]):not([type=range]):not([type=file]):focus,textarea:foc
     <div class="mod-menu-head"><strong>ABYSS MODS</strong><button class="btn ghost small" id="modMenuClose" type="button">Close</button></div>
     <label class="mod-menu-row"><span>Fullbright<small>Brightens the game view</small></span><input class="mod-toggle" id="modFullbright" type="checkbox"></label>
     <label class="mod-menu-row"><span>Night Vision<small>Bright, enhanced colour view</small></span><input class="mod-toggle" id="modNightVision" type="checkbox"></label>
-    <p class="mod-menu-hint">Right Shift opens or closes this menu. Visual effects are applied by Abyss Client.</p>
+    <div class="mod-import-area">
+      <strong>MOD PACKAGE MANAGER</strong>
+      <input id="abyssModPackageInput" type="file" accept=".abyss-analysis.json,.json,application/json" hidden>
+      <button class="btn ghost small" id="abyssModImport" type="button">Import converter package</button>
+      <div id="abyssModPackageList" class="mod-package-list"><small>No packages imported.</small></div>
+    </div>
+    <p class="mod-menu-hint">Right Shift opens or closes this menu. Imported packages are checked against Abyss's native mod adapters; Java code is never executed.</p>
   </aside>
 </div>
 
@@ -1191,6 +1203,64 @@ input:not([type=checkbox]):not([type=range]):not([type=file]):focus,textarea:foc
       }, true);
     } catch (_) {}
   }
+  const MOD_PACKAGES_KEY = "abyss.client.modPackages.v1";
+  const modPackageList = $("abyssModPackageList");
+  const modPackageInput = $("abyssModPackageInput");
+  let importedModPackages = [];
+  try { importedModPackages = JSON.parse(localStorage.getItem(MOD_PACKAGES_KEY) || "[]"); if (!Array.isArray(importedModPackages)) importedModPackages = []; } catch (_) { importedModPackages = []; }
+  const nativeModAdapters = {
+    fullbright: { label: "Fullbright", enable: () => { modNightVision.checked = false; modFullbright.checked = true; applyVisualMods(); } },
+    nightvision: { label: "Night Vision", enable: () => { modFullbright.checked = false; modNightVision.checked = true; applyVisualMods(); } }
+  };
+  function saveModPackages() {
+    try { localStorage.setItem(MOD_PACKAGES_KEY, JSON.stringify(importedModPackages)); } catch (_) { toast("Could not save mod packages. Browser storage may be full."); }
+  }
+  function packageAdapter(pkg) {
+    const id = String(pkg.id || "").toLowerCase();
+    const name = String(pkg.name || "").toLowerCase();
+    const key = id + " " + name;
+    if (/full.?bright|gamma.?boost/.test(key)) return "fullbright";
+    if (/night.?vision/.test(key)) return "nightvision";
+    return "";
+  }
+  function renderModPackages() {
+    if (!modPackageList) return;
+    if (!importedModPackages.length) { modPackageList.innerHTML = "<small>No packages imported.</small>"; return; }
+    modPackageList.replaceChildren();
+    importedModPackages.forEach((pkg, index) => {
+      const adapter = packageAdapter(pkg);
+      const row = document.createElement("div"); row.className = "mod-package";
+      const copy = document.createElement("div"); copy.className = "mod-package-copy";
+      const title = document.createElement("b"); title.textContent = pkg.name || pkg.id || "Unknown mod";
+      const status = document.createElement("small"); status.textContent = adapter ? "Native adapter available · " + nativeModAdapters[adapter].label : "Analysis imported · adapter required";
+      copy.append(title, status);
+      const actions = document.createElement("div"); actions.style.cssText = "display:flex;gap:5px;flex:none";
+      if (adapter) {
+        const use = document.createElement("button"); use.className = "btn ghost small"; use.type = "button"; use.textContent = "Enable";
+        use.addEventListener("click", () => { nativeModAdapters[adapter].enable(); toast(nativeModAdapters[adapter].label + " enabled."); });
+        actions.append(use);
+      }
+      const remove = document.createElement("button"); remove.className = "btn danger small"; remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Remove " + (pkg.name || pkg.id));
+      remove.addEventListener("click", () => { importedModPackages.splice(index, 1); saveModPackages(); renderModPackages(); });
+      actions.append(remove); row.append(copy, actions); modPackageList.append(row);
+    });
+  }
+  $("abyssModImport").addEventListener("click", () => modPackageInput.click());
+  modPackageInput.addEventListener("change", async () => {
+    const file = modPackageInput.files && modPackageInput.files[0]; if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error("Package is too large.");
+      const pkg = JSON.parse(await file.text());
+      if (pkg.format !== "abyss-mod-analysis" || pkg.formatVersion !== 1 || !pkg.id || !pkg.name) throw new Error("This is not a supported Abyss converter package.");
+      if (importedModPackages.some(x => x.id === pkg.id && x.version === pkg.version)) throw new Error("This package is already imported.");
+      importedModPackages.push({ format: pkg.format, formatVersion: pkg.formatVersion, id: String(pkg.id).slice(0,100), name: String(pkg.name).slice(0,120), version: String(pkg.version || "Unknown").slice(0,60), loader: String(pkg.loader || "Unknown").slice(0,40), flags: Array.isArray(pkg.flags) ? pkg.flags.slice(0,20).map(x => String(x).slice(0,80)) : [], importedAt: new Date().toISOString() });
+      saveModPackages(); renderModPackages();
+      const adapter = packageAdapter(pkg);
+      toast(adapter ? "Package imported. Native " + nativeModAdapters[adapter].label + " adapter is ready." : "Package imported. A native Abyss adapter is still needed.");
+    } catch (error) { toast(error.message || "Could not import package."); }
+    finally { modPackageInput.value = ""; }
+  });
+  renderModPackages();
   $("stMods").addEventListener("click", () => setModMenu());
   $("modMenuClose").addEventListener("click", () => setModMenu(false));
   modFullbright.addEventListener("change", () => { if (modFullbright.checked) modNightVision.checked = false; applyVisualMods(); });
